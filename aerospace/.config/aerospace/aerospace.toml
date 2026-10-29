@@ -61,7 +61,8 @@ accordion-padding = 30
 # center. focus-follows-mouse is the reverse (the mouse drives focus), so keep
 # it off. window-lazy-center only moves the pointer when it is not already
 # inside the focused window.
-focus-follows-mouse.enabled = true
+# Off: a Chromium context menu loses focus, and kitty windows flicker.
+focus-follows-mouse.enabled = false
 # One on-focus-changed key holds every command. A second key is a duplicate,
 # and AeroSpace rejects the config.
 on-focus-changed = [
