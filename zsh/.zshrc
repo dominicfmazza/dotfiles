@@ -91,12 +91,14 @@ if [[ -n $SHPOOL_SESSION_NAME ]]; then
   _shpool_env_refresh
 fi
 
-# The ssh kitten loads the kitty integration in the login shell only. In a
-# shpool session, load it here. Its OSC 7 gives a new kitty tab the remote
-# cwd. The path is the default remote_dir of the ssh kitten.
-if [[ -n $SHPOOL_SESSION_NAME && -n $KITTY_SHELL_INTEGRATION ]] && (( ! $+_ksi_state )); then
+# The ssh kitten loads the kitty integration in the login shell only, and
+# that shell unsets KITTY_SHELL_INTEGRATION. In a shpool session from
+# kitty, load it here. Its OSC 7 gives a new kitty tab the remote cwd. The
+# path is the default remote_dir of the ssh kitten.
+if [[ -n $SHPOOL_SESSION_NAME && -n $KITTY_WINDOW_ID ]] && (( ! $+_ksi_state )); then
   _ksi_file=$HOME/.local/share/kitty-ssh-kitten/shell-integration/zsh/kitty-integration
   if [[ -r $_ksi_file ]]; then
+    export KITTY_SHELL_INTEGRATION=${KITTY_SHELL_INTEGRATION:-enabled}
     autoload -Uz -- "$_ksi_file"
     kitty-integration
     unfunction kitty-integration
