@@ -4,6 +4,11 @@
 # SHPOOL_SESSION_NAME to show the session.
 prompt_prefix = ""
 
+# The PATH of a new session, before the login files run. The shpool
+# default has no /usr/local/bin. This value is the sshd default of RHEL 9.
+# /etc/environment overrides it, as on Ubuntu.
+initial_path = "/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin"
+
 # The variables that a new session copies from the `shpool attach` client.
 # shpool reads this list only when it creates a session, not on a reattach.
 # A list adds to the built-in set (TERM DISPLAY LANG SSH_AUTH_SOCK). The
