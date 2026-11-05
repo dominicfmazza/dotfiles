@@ -42,6 +42,8 @@ _ssh_has_remote_cmd() {
 
 # A host in OOB_HOSTS gets an oob channel. A host in VAULT_SYNC_HOSTS gets
 # a copy of the vault. kitty adds its kitten when this shell runs in kitty.
+# The kitten options use the --kitten=X form. kitty 0.48.2 drops the value
+# of an ssh option such as -F that follows a separate --kitten X.
 # In kitty, a host in SHPOOL_HOSTS with no remote command attaches to a
 # shpool session: $SHPOOL_SESSION, or "auto" to let shpool-attach pick.
 ssh() {
@@ -53,11 +55,11 @@ ssh() {
   fi
   if [[ -n $host ]] && vault-sync enabled "$host" 2>/dev/null; then
     vault-sync up "$host" || print -u2 "vault-sync failed. Connecting anyway."
-    kitten=(--kitten "env=OBSIDIAN_VAULT_ROOT=\$HOME/$(vault-sync remote-dir)")
+    kitten=("--kitten=env=OBSIDIAN_VAULT_ROOT=\$HOME/$(vault-sync remote-dir)")
   fi
   if [[ $TERM == xterm-kitty ]] && (( $+commands[kitty] )); then
     if [[ -n $host && " $SHPOOL_HOSTS " == *" $host "* ]] && ! _ssh_has_remote_cmd "$@"; then
-      kitten+=(--kitten "env=SHPOOL_ATTACH=${SHPOOL_SESSION:-auto}")
+      kitten+=("--kitten=env=SHPOOL_ATTACH=${SHPOOL_SESSION:-auto}")
     fi
     kitty +kitten ssh "${kitten[@]}" "$@"
   else
