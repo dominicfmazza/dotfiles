@@ -19,6 +19,10 @@ blocks:
         foreground: '#cdcdcd'
         type: text
         style: plain
+      - template: '{{ if .Env.SHPOOL_SESSION_NAME }} [{{ .Env.SHPOOL_SESSION_NAME }}]{{ end }}'
+        foreground: '#626262'
+        type: text
+        style: plain
       - options:
           style: folder
         template: ' {{ .PWD }} '

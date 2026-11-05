@@ -5,6 +5,16 @@
 # requires a $HOME/.zshenv anyway. Keeping the files in $HOME removes that
 # whole ordering trap.
 
+# ssh() sets SHPOOL_ATTACH for a host in SHPOOL_HOSTS. A failed exec ends
+# an interactive zsh, so check both commands first. .zprofile sets PATH.
+if [[ -o interactive && -n $SHPOOL_ATTACH && -z $SHPOOL_SESSION_NAME ]]; then
+  if (( $+commands[shpool-attach] && $+commands[shpool] )); then
+    exec shpool-attach
+  fi
+  print -u2 "zsh: shpool or shpool-attach is missing, so no shpool session."
+  unset SHPOOL_ATTACH
+fi
+
 # nvim-open edits in the parent Neovim from a terminal, or starts nvim.
 if (( $+commands[nvim] )); then
   export EDITOR=nvim-open
@@ -67,4 +77,29 @@ else
   precmd_functions+=(vcs_info)
   setopt prompt_subst
   PROMPT='%F{blue}%n@%m%f %F{cyan}%~%f%F{green}${vcs_info_msg_0_}%f %# '
+fi
+
+# shpool keeps the environment from the creation of a session. shpool-attach
+# writes the variables of each login to a file. Each prompt reads that file.
+if [[ -n $SHPOOL_SESSION_NAME ]]; then
+  _shpool_env_refresh() {
+    local f=${XDG_STATE_HOME:-$HOME/.local/state}/shpool/env/$SHPOOL_SESSION_NAME
+    [[ -r $f ]] && source "$f"
+    return 0
+  }
+  precmd_functions+=(_shpool_env_refresh)
+  _shpool_env_refresh
+fi
+
+# The ssh kitten loads the kitty integration in the login shell only. In a
+# shpool session, load it here. Its OSC 7 gives a new kitty tab the remote
+# cwd. The path is the default remote_dir of the ssh kitten.
+if [[ -n $SHPOOL_SESSION_NAME && -n $KITTY_SHELL_INTEGRATION ]] && (( ! $+_ksi_state )); then
+  _ksi_file=$HOME/.local/share/kitty-ssh-kitten/shell-integration/zsh/kitty-integration
+  if [[ -r $_ksi_file ]]; then
+    autoload -Uz -- "$_ksi_file"
+    kitty-integration
+    unfunction kitty-integration
+  fi
+  unset _ksi_file
 fi

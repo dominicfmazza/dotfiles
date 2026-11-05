@@ -1,0 +1,117 @@
+#!/bin/sh
+# shpool-attach: attach to a shpool session and save the login environment.
+# Run `shpool-attach --help` for the details.
+
+set -eu
+
+VARS="DISPLAY WAYLAND_DISPLAY SSH_CONNECTION SSH_CLIENT SSH_TTY COLORTERM
+KITTY_WINDOW_ID KITTY_PID KITTY_PUBLIC_KEY KITTY_LISTEN_ON
+KITTY_SHELL_INTEGRATION TERM_PROGRAM WINDOWID OBSIDIAN_VAULT_ROOT"
+
+usage() {
+  cat <<'EOF'
+Usage: shpool-attach [NAME]
+
+Attach to the shpool session NAME. NAME defaults to $SHPOOL_ATTACH, then
+"auto". For "auto", the script picks the oldest detached session. With
+no detached session, it picks the first free name s1, s2, ...
+
+A login that does not start in $HOME comes from a kitty tab or split
+with the cwd of a remote window. That login, and a clone launch
+(KITTY_IS_CLONE_LAUNCH), always get a new session, also with a NAME.
+
+Before the attach, the script writes the login variables to
+${XDG_STATE_HOME:-$HOME/.local/state}/shpool/env/NAME. zsh in the session
+reads this file before each prompt. shpool keeps SSH_AUTH_SOCK current
+with a symlink, so the file does not hold it.
+EOF
+}
+
+# Print one line per session, oldest first: NAME STATUS.
+# STATUS is "attached" or "disconnected".
+list_sessions() {
+  if command -v jq >/dev/null 2>&1; then
+    shpool list --json | jq -r '.sessions | sort_by(.started_at_unix_ms)
+      | .[] | "\(.name) \(.status | ascii_downcase)"'
+  else
+    # The plain list has a header and no start time: the order is not age.
+    shpool list | awk 'NR > 1 { print $1, tolower($2) }'
+  fi
+}
+
+# Print the first sN name that is not in the session list on stdin.
+next_free() {
+  awk '{ used[$1] = 1 } END { n = 1; while (("s" n) in used) n++; print "s" n }'
+}
+
+# True for a login from a kitty tab, split, or clone of a remote window.
+# The ssh kitten starts that login in the cwd of the source window.
+is_new_view() {
+  [ -n "${KITTY_IS_CLONE_LAUNCH:-}" ] && return 0
+  [ "$(pwd -P)" != "$(cd "$HOME" && pwd -P)" ]
+}
+
+pick_auto() {
+  sessions=$(list_sessions) || sessions=
+  if ! is_new_view; then
+    oldest=$(printf '%s\n' "$sessions" | awk '$2 == "disconnected" { print $1; exit }')
+    if [ -n "$oldest" ]; then
+      printf '%s\n' "$oldest"
+      return
+    fi
+  fi
+  printf '%s\n' "$sessions" | next_free
+}
+
+# Wrap a value in single quotes for sh. Each ' becomes '\''.
+sh_quote() {
+  printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+}
+
+write_env() {
+  dir=${XDG_STATE_HOME:-$HOME/.local/state}/shpool/env
+  mkdir -p "$dir"
+  chmod 700 "$dir"
+  file=$dir/$1
+  tmp=$file.$$
+  (
+    umask 077
+    val=
+    for var in $VARS; do
+      if eval "[ -n \"\${$var+x}\" ]"; then
+        eval "val=\$$var"
+        printf 'export %s=%s\n' "$var" "$(sh_quote "$val")"
+      else
+        printf 'unset %s\n' "$var"
+      fi
+    done >"$tmp"
+  )
+  mv -f "$tmp" "$file"
+}
+
+case ${1:-} in
+  -h | --help)
+    usage
+    exit 0
+    ;;
+esac
+
+if ! command -v shpool >/dev/null 2>&1; then
+  echo "shpool-attach: shpool is not on PATH" >&2
+  exit 1
+fi
+
+name=${1:-${SHPOOL_ATTACH:-auto}}
+case $name in
+  "" | */* | .*)
+    echo "shpool-attach: bad session name: $name" >&2
+    exit 1
+    ;;
+esac
+if [ "$name" = auto ] || is_new_view; then
+  name=$(pick_auto)
+fi
+
+write_env "$name"
+unset SHPOOL_ATTACH
+exec shpool attach -f -d . "$name"

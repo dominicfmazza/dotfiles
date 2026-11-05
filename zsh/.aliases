@@ -6,8 +6,44 @@ if command -v nvr >/dev/null 2>&1; then
   alias nvrt="nvr --remote-tab"
 fi
 
+# Return 0 when the ssh arguments hold a remote command. Option values
+# do not count, so "-p 22" is not a command. OpenSSH parses options after
+# the destination too, so the command is the first plain word after it.
+_ssh_has_remote_cmd() {
+  local arg rest dest= expect=0 opts_done=0
+  for arg in "$@"; do
+    if (( expect )); then
+      expect=0
+      continue
+    fi
+    if (( ! opts_done )) && [[ $arg == -?* ]]; then
+      case $arg in
+        --) opts_done=1 ;;
+        --kitten) expect=1 ;;
+        --*) ;;
+        *)
+          rest=${arg#-}
+          while [[ -n $rest ]]; do
+            if [[ $rest[1] == [BbcDEeFIiJLlmOoPpQRSWw] ]]; then
+              [[ -z ${rest:1} ]] && expect=1
+              break
+            fi
+            rest=${rest:1}
+          done
+          ;;
+      esac
+      continue
+    fi
+    [[ -n $dest ]] && return 0
+    dest=$arg
+  done
+  return 1
+}
+
 # A host in OOB_HOSTS gets an oob channel. A host in VAULT_SYNC_HOSTS gets
 # a copy of the vault. kitty adds its kitten when this shell runs in kitty.
+# In kitty, a host in SHPOOL_HOSTS with no remote command attaches to a
+# shpool session: $SHPOOL_SESSION, or "auto" to let shpool-attach pick.
 ssh() {
   local host
   local -a kitten
@@ -20,6 +56,9 @@ ssh() {
     kitten=(--kitten "env=OBSIDIAN_VAULT_ROOT=\$HOME/$(vault-sync remote-dir)")
   fi
   if [[ $TERM == xterm-kitty ]] && (( $+commands[kitty] )); then
+    if [[ -n $host && " $SHPOOL_HOSTS " == *" $host "* ]] && ! _ssh_has_remote_cmd "$@"; then
+      kitten+=(--kitten "env=SHPOOL_ATTACH=${SHPOOL_SESSION:-auto}")
+    fi
     kitty +kitten ssh "${kitten[@]}" "$@"
   else
     command ssh "$@"
