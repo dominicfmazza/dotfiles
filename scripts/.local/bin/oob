@@ -36,6 +36,10 @@ Usage:
   oob ping                show the mode and test the channel
 
 Local machine only:
+  oob open --host HOST URL|-
+                          open URL as if HOST sent it. The port of a
+                          localhost URL goes to HOST. With no channel
+                          to HOST, open URL here.
   oob up HOST             start the channel to HOST, an alias from
                           ~/.ssh/config
   oob down HOST           stop the channel and the port forwards of HOST
@@ -258,7 +262,7 @@ def local_paste(cfg):
 
 
 def osc52(text):
-    """Send TEXT to the terminal clipboard. tmux passes it to the terminal."""
+    """Send TEXT to the terminal clipboard with OSC 52."""
     data = base64.b64encode(text.encode("utf-8")).decode("ascii")
     try:
         with open("/dev/tty", "w") as tty:
@@ -576,10 +580,37 @@ def print_link(url):
     sys.stderr.write("\033]8;;%s\033\\%s\033]8;;\033\\\n" % (url, url))
 
 
+def open_for_host(alias, target):
+    """Send TARGET to the server socket of ALIAS, or open it here."""
+    try:
+        ensure_server()
+    except OobError as e:
+        log("open --host %s: %s. The URL opens here." % (alias, e))
+        local_open(target, config())
+        return 0
+    path = server_sock(alias)
+    if sock_alive(path):
+        resp = request(path, {"op": "open", "url": target})
+        if not resp.get("ok"):
+            raise OobError(resp.get("error", "the request failed"))
+        return 0
+    local_open(target, config())
+    return 0
+
+
 def cmd_open(args):
+    host = None
+    if args[:1] == ["--host"]:
+        if len(args) < 2 or not ALIAS_RE.match(args[1]):
+            raise OobError("--host needs a host alias")
+        host, args = args[1], args[2:]
     if not args:
         raise OobError("open needs a URL")
     target = sys.stdin.read().strip() if args == ["-"] else args[0]
+    if host is not None:
+        if len(args) != 1:
+            raise OobError("open --host takes one URL")
+        return open_for_host(host, target)
     if not remote_active():
         # A plain open on this machine keeps every xdg-open argument.
         if args != ["-"] and len(args) > 1:
