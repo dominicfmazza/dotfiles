@@ -89,6 +89,20 @@ write_env() {
   mv -f "$tmp" "$file"
 }
 
+# shpool replays no kitty keyboard flags, no in-band resize mode (2048), and
+# no focus mode (1004) on a reattach. Nvim ignores SIGWINCH while mode 2048
+# is on, so it sees no resize after a reattach. SIGUSR1 makes each Nvim
+# server of the session set the modes again (nvim lua/autocommands.lua).
+# The wait lets shpool send the restore buffer first.
+notify_nvim() {
+  sleep 1
+  for d in /proc/[0-9]*; do
+    tr '\0' '\n' <"$d/cmdline" 2>/dev/null | grep -qx -- --embed || continue
+    tr '\0' '\n' <"$d/environ" 2>/dev/null | grep -qx "SHPOOL_SESSION_NAME=$1" || continue
+    kill -USR1 "${d#/proc/}" 2>/dev/null
+  done
+}
+
 case ${1:-} in
   -h | --help)
     usage
@@ -114,4 +128,5 @@ fi
 
 write_env "$name"
 unset SHPOOL_ATTACH
+[ -d /proc ] && notify_nvim "$name" >/dev/null 2>&1 &
 exec shpool attach -f -d . "$name"
