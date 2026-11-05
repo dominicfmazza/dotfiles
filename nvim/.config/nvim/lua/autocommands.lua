@@ -68,12 +68,18 @@ vim.api.nvim_create_autocmd({ "VimResized", "WinClosed" }, {
   command = "wincmd =",
 })
 
--- shpool replays no kitty keyboard flags on a reattach, so the alternate
--- screen of the new kitty window has flags 0. CSI = 3 ; 1 u sets flags 3,
--- the flags that the Nvim TUI pushes at start. A reattach resizes the pty.
+-- shpool replays no kitty keyboard flags on a reattach, so the new kitty
+-- window has flags 0. CSI = 3 ; 1 u sets flags 3, the flags that the Nvim
+-- TUI pushes at start. A reattach resizes the pty before shpool sends the
+-- restore buffer to the client, so a write at the resize can arrive before
+-- the client does. The second write comes after the restore buffer.
 if vim.env.SHPOOL_SESSION_NAME and vim.env.TERM == "xterm-kitty" and vim.api.nvim_ui_send then
+  local function set_flags() vim.api.nvim_ui_send "\027[=3;1u" end
   vim.api.nvim_create_autocmd({ "VimResized", "FocusGained" }, {
     group = vim.api.nvim_create_augroup("shpool-kitty-keyboard", { clear = true }),
-    callback = function() vim.api.nvim_ui_send "\027[=3;1u" end,
+    callback = function()
+      set_flags()
+      vim.defer_fn(set_flags, 300)
+    end,
   })
 end
