@@ -14,6 +14,7 @@ this tree into `~/.pi/agent/`.
 | `extensions/single-line-footer.ts` | A one-line footer. `/footer` toggles it. |
 | `extensions/comment-hygiene.ts` | Blocks a comment that narrates an edit. `PI_COMMENT_HYGIENE` sets the mode. |
 | `extensions/no-offload-code.ts` | Blocks the `edit` and `write` tools. `/self-code [on\|off]` toggles it. |
+| `extensions/shpool-keyboard.ts` | Sets the kitty keyboard flags again after a shpool reattach. |
 | `agents/` | Three review agents: implementer, spec reviewer, quality reviewer. |
 | `prompts/` | Four prompt templates: `/commit`, `/mr`, `/implement`, `/implement-and-review`. |
 
