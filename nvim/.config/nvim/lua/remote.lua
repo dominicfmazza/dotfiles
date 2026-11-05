@@ -65,8 +65,12 @@ end
 
 local function osc8(url)
   local seq = string.format("\027]8;;%s\027\\%s\027]8;;\027\\", url, url)
-  if vim.env.TMUX then seq = "\027Ptmux;" .. seq:gsub("\027", "\027\027") .. "\027\\" end
-  io.stdout:write(seq)
+  -- nvim_ui_send writes to the terminal of the UI, also from a headless server.
+  if vim.api.nvim_ui_send then
+    vim.api.nvim_ui_send(seq)
+  else
+    io.stdout:write(seq)
+  end
 end
 
 local function remote_url(target)

@@ -35,6 +35,68 @@ local function oob_clipboard()
   }
 end
 
+-- shpool forwards TERM, so a kitty window keeps xterm-kitty on the host.
+local is_kitty = vim.env.TERM == "xterm-kitty"
+
+-- The last copy per register, as { lines, regtype }. OSC 52 carries text
+-- only. A paste of the same text gets the cached regtype back, so a
+-- linewise or blockwise yank pastes as it was copied.
+local last_copy = {}
+
+local function with_regtype(reg, lines)
+  local cached = last_copy[reg]
+  if cached and vim.deep_equal(cached[1], lines) then return { lines, cached[2] } end
+  return { lines, "v" }
+end
+
+local function unnamed() return { vim.fn.split(vim.fn.getreg "", "\n"), vim.fn.getregtype "" } end
+
+-- kitty answers an OSC 52 read at once. The short wait limits the stall
+-- when a terminal between nvim and kitty drops the request.
+local OSC52_READ_MS = 1000
+
+-- Ask the terminal for the clipboard. Return nil for no answer or an empty clipboard.
+local function osc52_read(reg)
+  local text
+  local id = vim.tty.request(string.format("\027]52;%s;?\027\\", reg == "+" and "c" or "p"), { timeout = OSC52_READ_MS }, function(resp)
+    local encoded = resp:match "\027%]52;%w?;([A-Za-z0-9+/=]*)"
+    if not encoded then return end
+    text = vim.base64.decode(encoded)
+    return true
+  end)
+  vim.wait(OSC52_READ_MS, function() return text ~= nil end, 10)
+  pcall(vim.api.nvim_del_autocmd, id)
+  if text == "" then return nil end
+  return text
+end
+
+-- kitty reads and writes OSC 52 with no prompt. A copy goes to the clipboard
+-- of the machine that runs kitty. A paste falls back to oob, then to the
+-- unnamed register.
+local function kitty_clipboard()
+  local osc52 = require "vim.ui.clipboard.osc52"
+  local function copy(reg)
+    local write = osc52.copy(reg)
+    return function(lines, regtype)
+      last_copy[reg] = { lines, regtype }
+      write(lines)
+    end
+  end
+  local function paste(reg)
+    return function()
+      local text = osc52_read(reg)
+      if not text and remote.active() then text = remote.paste() end
+      if text then return with_regtype(reg, vim.split(text, "\n", { plain = true })) end
+      return unnamed()
+    end
+  end
+  return {
+    name = "kitty-osc52",
+    copy = { ["+"] = copy "+", ["*"] = copy "*" },
+    paste = { ["+"] = paste "+", ["*"] = paste "*" },
+  }
+end
+
 if is_wsl then
   vim.g.clipboard = {
     name = "WslClipboard",
@@ -48,21 +110,8 @@ if is_wsl then
     },
     cache_enabled = 0,
   }
-elseif vim.env.TMUX ~= nil and has "tmux" then
-  -- `load-buffer -w` sends the text to the outer terminal as OSC 52.
-  -- A paste asks the outer terminal through tmux `get-clipboard both`.
-  vim.g.clipboard = {
-    name = "tmux",
-    copy = {
-      ["+"] = { "tmux", "load-buffer", "-w", "-" },
-      ["*"] = { "tmux", "load-buffer", "-w", "-" },
-    },
-    paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste "+",
-      ["*"] = require("vim.ui.clipboard.osc52").paste "*",
-    },
-    cache_enabled = 0,
-  }
+elseif is_kitty and (is_ssh or not has_local_tool) then
+  vim.g.clipboard = kitty_clipboard()
 elseif is_ssh or not has_local_tool then
   vim.g.clipboard = oob_clipboard()
 end
