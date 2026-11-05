@@ -43,3 +43,13 @@ mutagen = "0.18.1"
 # mise still resolves it from disk once installed, so a reboot triggers no
 # lookup. Run `mise upgrade neovim` to take a newer nightly.
 neovim = "nightly"
+
+# shpool keeps the shell sessions on a remote host. It runs on Linux only.
+# The musl build has no glibc floor, so it also runs on RHEL 9.
+[tools."github:shell-pool/shpool"]
+version = "0.11.5"
+os = ["linux"]
+
+[tools."github:shell-pool/shpool".platforms]
+linux-x64 = { asset_pattern = "shpool-x86_64-unknown-linux-musl.tar.gz" }
+linux-arm64 = { asset_pattern = "shpool-aarch64-unknown-linux-musl.tar.gz" }

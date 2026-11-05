@@ -135,6 +135,13 @@ if have tmux; then
     warn "no tmux-256color terminfo. tmux falls back to xterm-256color."
   fi
 fi
+if have shpool && [ "$PLATFORM" != darwin ]; then
+  if systemctl --user is-active --quiet shpool.socket 2>/dev/null; then
+    ok "shpool.socket is active"
+  else
+    warn "shpool.socket is not active. Run: mise run step:shpool"
+  fi
+fi
 if have oob; then
   if out=$(oob ping 2>&1); then
     ok "oob: $(printf '%s' "$out" | awk '/^(mode|status|server):/ { printf "%s ", $0 }')"

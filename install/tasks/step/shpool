@@ -1,0 +1,80 @@
+#!/bin/sh
+#MISE description="Run the shpool daemon as a systemd user socket"
+# systemd starts the daemon on the first connection to the socket.
+. "${DOTFILES_REPO:-$MISE_CONFIG_ROOT}/install/env.sh"
+
+case "$PLATFORM" in
+linux | wsl) ;;
+*) exit 0 ;;
+esac
+info "shpool"
+
+# The unit runs the mise shim, so a version bump needs no unit change.
+shims="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims"
+if [ -x "$shims/shpool" ]; then
+  bin="$shims/shpool"
+elif have shpool; then
+  bin=$(command -v shpool)
+else
+  skip "no shpool. Install the core profile, then run this step again."
+  exit 0
+fi
+
+if ! have systemctl; then
+  skip "no systemctl. shpool attach starts a daemon when it needs one."
+  exit 0
+fi
+# is-system-running exits non-zero for the degraded state.
+state=$(systemctl --user is-system-running 2>/dev/null || true)
+case "$state" in
+running | degraded) ;;
+*)
+  skip "no systemd user manager (state: ${state:-none})."
+  say "  ${C_DIM}shpool attach starts a daemon when it needs one.$C_OFF"
+  exit 0
+  ;;
+esac
+
+units="$XDG_CONFIG_HOME/systemd/user"
+tpl="$REPO_ROOT/install/templates/systemd"
+changed=0
+
+write_unit() {
+  # write_unit NAME: render the template. Replace the unit only on a change.
+  _wu_dst="$units/$1"
+  _wu_tmp=$(mktemp "${TMPDIR:-/tmp}/shpool-unit.XXXXXX")
+  sed "s|@SHPOOL_BIN@|$bin|g" "$tpl/$1" >"$_wu_tmp"
+  if [ -f "$_wu_dst" ] && same_content "$_wu_tmp" "$_wu_dst"; then
+    rm -f "$_wu_tmp"
+    ok "$(pretty "$_wu_dst") is current"
+    return 0
+  fi
+  changed=1
+  if [ "$DRY_RUN" = 1 ]; then
+    rm -f "$_wu_tmp"
+    skip "would write $(pretty "$_wu_dst")"
+    return 0
+  fi
+  mkdir -p "$units"
+  chmod 0644 "$_wu_tmp"
+  mv "$_wu_tmp" "$_wu_dst"
+  ok "wrote $(pretty "$_wu_dst")"
+}
+write_unit shpool.socket
+write_unit shpool.service
+
+if [ "$DRY_RUN" = 1 ]; then
+  [ "$changed" = 1 ] && skip "would run systemctl --user daemon-reload"
+  skip "would run systemctl --user enable --now shpool.socket"
+  exit 0
+fi
+
+if [ "$changed" = 1 ] && ! systemctl --user daemon-reload; then
+  warn "systemctl --user daemon-reload failed."
+  exit 0
+fi
+if systemctl --user enable --now shpool.socket >/dev/null 2>&1; then
+  ok "shpool.socket is enabled and active"
+else
+  warn "systemctl --user enable --now shpool.socket failed. Run it by hand to see why."
+fi
