@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Log the raw bytes of each key press as hex, one read per line.
+
+Usage: kbd-probe [FLAGS] [LOG]
+
+The probe pushes the kitty keyboard FLAGS (default 7) with CSI > FLAGS u,
+reads stdin in raw mode, and appends each read to LOG as hex. It prints
+READY when it reads, and stops on the byte q. At exit it pops the flags.
+On SIGWINCH it sets the flags again, like the pi extension.
+"""
+
+import os
+import signal
+import sys
+import termios
+import tty
+
+flags = int(sys.argv[1]) if len(sys.argv) > 1 else 7
+log = sys.argv[2] if len(sys.argv) > 2 else "/tmp/kbd-probe.log"
+fd = sys.stdin.fileno()
+old = termios.tcgetattr(fd)
+
+
+def out(s):
+    os.write(sys.stdout.fileno(), s.encode())
+
+
+signal.signal(signal.SIGWINCH, lambda *_: out("\x1b[=%d;1u" % flags))
+tty.setraw(fd)
+out("\x1b[>%du" % flags)
+out("READY\r\n")
+try:
+    with open(log, "a") as f:
+        while True:
+            data = os.read(fd, 1024)
+            f.write(data.hex() + "\n")
+            f.flush()
+            out("GOT %s\r\n" % data.hex())
+            if data == b"q":
+                break
+finally:
+    out("\x1b[<u")
+    termios.tcsetattr(fd, termios.TCSADRAIN, old)
