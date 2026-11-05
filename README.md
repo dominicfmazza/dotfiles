@@ -153,9 +153,66 @@ A session on an SSH host works like a local session. A link opens in the
 local browser. A copy goes to the local clipboard. A `localhost` link from a
 dev server on the host opens in the local browser too.
 
-`oob` is the channel for this. The local machine runs `oob serve`. For each
-host, a Mutagen session forwards a socket on the host to that server. Mutagen
-reconnects after a network drop, and the host needs only SSH.
+### Sessions with shpool
+
+shpool keeps the shell sessions on the host. kitty on the local machine does
+the tabs, splits, and layouts. shpool passes the terminal bytes unchanged.
+Thus the kitty keyboard protocol works, and `Shift+Enter` works in pi.
+
+1. Add the alias to `SHPOOL_HOSTS` in `hosts.sh`.
+2. Run `mise run install` on the host.
+3. On the host, run `loginctl enable-linger $USER` once.
+
+The install step `shpool` starts `shpool.socket` as a systemd user unit.
+Without linger, systemd stops the sessions when you log out.
+
+| To | Do |
+| --- | --- |
+| Attach | `ssh <alias>` |
+| Attach to a named session | `SHPOOL_SESSION=<name> ssh <alias>` |
+| Detach | `ctrl+space ctrl+q`, or `ctrl+space d` |
+| Reattach | `ssh <alias>` again |
+| List the sessions | `shpool list` on the host |
+| Stop a session | `shpool kill <name>` on the host |
+
+`ssh <alias>` attaches to the oldest detached session. When no detached
+session exists, it makes a new session `sN`. A new kitty tab with the cwd
+makes a new session in that directory.
+
+A session keeps the variables from its first attach. A new prompt reads the
+current SSH and kitty variables from a snapshot file. `SSH_AUTH_SOCK`
+points to a symlink. shpool updates the symlink on each attach.
+
+The kitty keys use the prefix `ctrl+space`:
+
+| Key | Action |
+| --- | --- |
+| `c` | new tab in the cwd |
+| `\|` | split to the side |
+| `-` | split below |
+| `h` `j` `k` `l` | move to the window in that direction |
+| `H` `J` `K` `L` | resize the window |
+| `x` | close the window |
+| `z` | zoom the window |
+| `1` to `9` | go to that tab |
+| `n`, `p` | next tab, previous tab |
+| `,` | rename the tab |
+| `[` | scroll the output in a pager |
+| `y` | hint a word, copy it to the local clipboard |
+| `Y` | hint a line, copy it to the local clipboard |
+| `o` | hint a URL, open it through `oob` |
+| `r` | reload the kitty config |
+| `ctrl+q`, `d` | detach from shpool |
+| `ctrl+space` | send `ctrl+space` to the program |
+
+tmux stays installed as a fallback.
+
+### The oob channel
+
+`oob` is the channel for links and copies. The local machine runs
+`oob serve`. For each host, a Mutagen session forwards a socket on the host
+to that server. Mutagen reconnects after a network drop, and the host needs
+only SSH.
 
 1. Add an alias for the host to `~/.ssh/config`.
 2. Add the alias to `OOB_HOSTS` in `hosts.sh`.
@@ -165,17 +222,19 @@ The `ssh` function in `.aliases` runs `oob up <alias>` before it connects.
 The first `oob up` starts the local server. It also copies the `oob` client
 to `~/.local/bin` on the host, unless the host has this repo.
 
-On the host, these use the channel:
+These use the channel:
 
 | Tool | Action |
-|---|---|
+| --- | --- |
 | `gx` in Neovim, `vim.ui.open` | open the link in the local browser |
 | `"+y` in Neovim | copy to the local clipboard |
-| `y` in tmux copy mode | copy to the local clipboard |
-| `o` in tmux copy mode | open the selection in the local browser |
+| `ctrl+space y`, `ctrl+space Y` | copy a hint to the local clipboard |
+| `ctrl+space o` | open a URL in the local browser, with the port forward |
 | `$BROWSER`, `xdg-open` | `gh`, `glab`, and `aws sso login` open links locally |
 | `:OobForward [PORT]` | forward a port on the host to the local machine |
 | `oob ping`, `:OobPing` | test the channel |
+
+A mouse select, `cmd+c`, and `cmd+v` work as in a local kitty window.
 
 A `localhost:PORT` link opens after `oob` forwards the port. Run
 `oob status` to see each forward. Run `oob down <alias>` to stop the
@@ -183,19 +242,16 @@ channel and the forwards of that host.
 
 Paste from the local clipboard is off. Any process of your user on the host
 can read the socket. To turn paste on, put `paste = yes` in
-`~/.config/oob/config` on the local machine. When paste is off, Neovim
-pastes from its own register.
+`~/.config/oob/config` on the local machine. Neovim does not need this
+setting. In kitty, `y` and `p` in Neovim use OSC 52.
 
-When the channel is down, copy uses OSC 52 and open prints the link. tmux
-passes both to the terminal.
+When the channel is down, copy uses OSC 52 and open prints the link.
+shpool passes both to the terminal unchanged.
 
 `~/.ssh/config.d/00-dotfiles.conf` holds the settings for every host:
 a shared connection (`ControlMaster`) and a keepalive. The bootstrap adds
 an `Include` for it at the end of `~/.ssh/config`. A value in a `Host` block
 above it wins.
-
-On a nested tmux, press `F12` to send every key to the inner session.
-Press `F12` again to go back.
 
 ## Vault sync over SSH
 
