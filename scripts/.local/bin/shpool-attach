@@ -93,13 +93,20 @@ write_env() {
 # no focus mode (1004) on a reattach. Nvim ignores SIGWINCH while mode 2048
 # is on, so it sees no resize after a reattach. SIGUSR1 makes each Nvim
 # server of the session set the modes again (nvim lua/autocommands.lua).
-# The wait lets shpool send the restore buffer first.
+# A signal must come after shpool sends the restore buffer, because that
+# buffer can switch the screen. The time of the restore buffer changes
+# with the link, so the function sends a signal at 1 s and at 3 s. The
+# sequences set the modes, so a second signal does no harm. The session
+# start sends SIGHUP to this background job, so the job ignores it.
 notify_nvim() {
-  sleep 1
-  for d in /proc/[0-9]*; do
-    tr '\0' '\n' <"$d/cmdline" 2>/dev/null | grep -qx -- --embed || continue
-    tr '\0' '\n' <"$d/environ" 2>/dev/null | grep -qx "SHPOOL_SESSION_NAME=$1" || continue
-    kill -USR1 "${d#/proc/}" 2>/dev/null
+  trap '' HUP
+  for wait in 1 2; do
+    sleep "$wait"
+    for d in /proc/[0-9]*; do
+      tr '\0' '\n' <"$d/cmdline" | grep -qx -- --embed || continue
+      tr '\0' '\n' <"$d/environ" | grep -qx "SHPOOL_SESSION_NAME=$1" || continue
+      kill -USR1 "${d#/proc/}"
+    done 2>/dev/null
   done
 }
 
