@@ -45,11 +45,12 @@ mutagen = "0.18.1"
 neovim = "nightly"
 
 # shpool keeps the shell sessions on a remote host. It runs on Linux only.
-# The musl build has no glibc floor, so it also runs on RHEL 9.
+# The gnu build uses the glibc user lookup. A musl build cannot read users
+# from SSSD or LDAP. The gnu build needs glibc 2.34 or later (RHEL 9).
 [tools."github:shell-pool/shpool"]
 version = "0.11.5"
 os = ["linux"]
 
 [tools."github:shell-pool/shpool".platforms]
-linux-x64 = { asset_pattern = "shpool-x86_64-unknown-linux-musl.tar.gz" }
-linux-arm64 = { asset_pattern = "shpool-aarch64-unknown-linux-musl.tar.gz" }
+linux-x64 = { asset_pattern = "shpool-x86_64-unknown-linux-gnu.tar.gz" }
+linux-arm64 = { asset_pattern = "shpool-aarch64-unknown-linux-gnu.tar.gz" }

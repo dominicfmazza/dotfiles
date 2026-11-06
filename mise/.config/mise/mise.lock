@@ -371,24 +371,24 @@ version = "0.11.5"
 backend = "github:shell-pool/shpool"
 
 [tools."github:shell-pool/shpool".options]
-asset_pattern = "shpool-aarch64-unknown-linux-musl.tar.gz"
+asset_pattern = "shpool-x86_64-unknown-linux-gnu.tar.gz"
 
-[tools."github:shell-pool/shpool"."platforms.linux-arm64"]
-checksum = "sha256:98402f7ba14b0e9050b31eab80c6dfb26761f1aed45733f393841f615000d18b"
-url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610986"
+[tools."github:shell-pool/shpool"."platforms.linux-x64"]
+checksum = "sha256:490b3a3b71bd32c2860ac23348fd45a7eb78524205a6b7a7435fc9b24c6e52ed"
+url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610796"
 
 [[tools."github:shell-pool/shpool"]]
 version = "0.11.5"
 backend = "github:shell-pool/shpool"
 
 [tools."github:shell-pool/shpool".options]
-asset_pattern = "shpool-x86_64-unknown-linux-musl.tar.gz"
+asset_pattern = "shpool-aarch64-unknown-linux-gnu.tar.gz"
 
-[tools."github:shell-pool/shpool"."platforms.linux-x64"]
-checksum = "sha256:132f786bd275749a46224c17a071474a850f0be1fbb752b1c96d910778543c9b"
-url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610928"
+[tools."github:shell-pool/shpool"."platforms.linux-arm64"]
+checksum = "sha256:3bee99f36ddfa01e87edc0186b469bd796917bff8ca420101b574bf75b338c0f"
+url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570612237"
 
 [[tools.go]]
 version = "1.26.5"
