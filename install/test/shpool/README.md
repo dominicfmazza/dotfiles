@@ -42,6 +42,7 @@ clipboard first and restores it at the end.
 | nvim-shift-enter | Nvim gets `<S-CR>`, also after a reattach.            |
 | env-refresh      | The shell gets the new `KITTY_WINDOW_ID` on reattach. |
 | clone-tab        | A tab with the cwd gets a new session in that cwd.    |
+| reattach-cwd     | After a reattach with no key, a new tab gets the cwd. |
 | osc52-shell      | OSC 52 from the host sets the macOS clipboard.        |
 | clipboard-nvim   | `"+y` and `"+p` in Nvim use the macOS clipboard.      |
 | osc8-link        | Skipped. kitty cannot report the link of a cell.      |

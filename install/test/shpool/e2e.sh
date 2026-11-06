@@ -270,6 +270,32 @@ case_clone_tab() {
   close "$w"
 }
 
+case_reattach_cwd() {
+  has_feature attach || { skip "no shpool-attach in the worktree"; return; }
+  w=$(new_window)
+  wait_for "$w" 'local%' 10
+  sn=$(login "$w") || { fail "no session prompt"; return; }
+  type_line "$w" 'cd /tmp'
+  sleep 1
+  detach "$w"
+  wait_for "$w" 'local%' 15 || { fail "no detach"; return; }
+  close "$w"
+  # A reattach draws no prompt. The clone runs with no key after the attach.
+  w=$(new_window)
+  wait_for "$w" 'local%' 10
+  type_line "$w" "ssh -F $STATE/ssh_config shpool-test"
+  wait_for "$w" 'tester@shpool-test' 40 || { fail "no reattach"; return; }
+  sleep 5
+  n=$(k launch --source-window "id:$w" --type=tab --keep-focus --cwd=current)
+  [ -n "$n" ] || { fail "no new tab"; return; }
+  wait_for "$n" 'tester@shpool-test' 40 || { fail "the new tab has no session prompt"; return; }
+  sleep 1
+  pwd2=$(mark "$n" 'echo "PW=[$PWD]"' 'PW=\[[^]]*\]')
+  [ "$pwd2" = "PW=[/tmp]" ] && pass || fail "session [$sn], new tab in $pwd2"
+  close "$n"
+  close "$w"
+}
+
 CLIP_SAVED=
 save_clip() { [ -n "$CLIP_SAVED" ] || { CLIP_SAVED=$STATE/clip.saved; pbpaste >"$CLIP_SAVED" 2>/dev/null; }; }
 restore_clip() { [ -n "$CLIP_SAVED" ] && pbcopy <"$CLIP_SAVED" && CLIP_SAVED=; }
@@ -330,7 +356,7 @@ trap 'restore_clip; kitty_stop' EXIT INT TERM
 kitty_start || exit 1
 
 for c in attach keys_raw detach_reattach reattach_flags pi_shift_enter nvim_shift_enter \
-  env_refresh clone_tab osc52_shell clipboard_nvim osc8_link; do
+  env_refresh clone_tab reattach_cwd osc52_shell clipboard_nvim osc8_link; do
   CASE=$(printf '%s' "$c" | tr _ -)
   want "$CASE" || continue
   clean_sessions
