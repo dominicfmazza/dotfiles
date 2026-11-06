@@ -102,6 +102,18 @@ if [[ -n $SHPOOL_SESSION_NAME && -n $KITTY_WINDOW_ID ]] && (( ! $+_ksi_state ));
     autoload -Uz -- "$_ksi_file"
     kitty-integration
     unfunction kitty-integration
+    # The shell sends OSC 7 at each prompt. A reattach draws no new prompt,
+    # so shpool-attach sends SIGWINCH, and the trap sends OSC 7 again. The
+    # trap writes only at a prompt, so it cannot break the output of a
+    # program in the foreground.
+    _shpool_at_prompt=0
+    _shpool_prompt_on() { _shpool_at_prompt=1; }
+    _shpool_prompt_off() { _shpool_at_prompt=0; }
+    precmd_functions+=(_shpool_prompt_on)
+    preexec_functions+=(_shpool_prompt_off)
+    TRAPWINCH() {
+      (( _shpool_at_prompt && $+functions[_ksi_report_pwd] )) && _ksi_report_pwd
+    }
   fi
   unset _ksi_file
 fi
