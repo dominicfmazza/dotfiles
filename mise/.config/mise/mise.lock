@@ -76,6 +76,30 @@ url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/ca
 url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/525164482"
 provenance = "github-attestations"
 
+[[tools."aqua:firecow/gitlab-ci-local"]]
+version = "4.77.0"
+backend = "aqua:firecow/gitlab-ci-local"
+
+[tools."aqua:firecow/gitlab-ci-local"."platforms.linux-arm64"]
+checksum = "sha256:a79af7cd1b4bf51c8449e3a94e50b77e8cbff62a484747f420d1b581094ae959"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134950"
+
+[tools."aqua:firecow/gitlab-ci-local"."platforms.linux-x64"]
+checksum = "sha256:ecfdaba50006365d63b1e6825a3aa088391975edc2b0ab8e8ce03b92e9e7c9b1"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134917"
+
+[tools."aqua:firecow/gitlab-ci-local"."platforms.macos-arm64"]
+checksum = "sha256:5ea3880bf3b689aad8ae4d4065282580587ca7d54c23829973a06cc1afa3a13f"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134918"
+
+[tools."aqua:firecow/gitlab-ci-local"."platforms.macos-x64"]
+checksum = "sha256:5ef1cebc1086dc2cd3ee4c2da12f271bce8bc6ecde3475cf89004e896043f7c6"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134920"
+
 [[tools."aqua:google/yamlfmt"]]
 version = "0.21.0"
 backend = "aqua:google/yamlfmt"
@@ -371,6 +395,18 @@ version = "0.11.5"
 backend = "github:shell-pool/shpool"
 
 [tools."github:shell-pool/shpool".options]
+asset_pattern = "shpool-aarch64-unknown-linux-gnu.tar.gz"
+
+[tools."github:shell-pool/shpool"."platforms.linux-arm64"]
+checksum = "sha256:3bee99f36ddfa01e87edc0186b469bd796917bff8ca420101b574bf75b338c0f"
+url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570612237"
+
+[[tools."github:shell-pool/shpool"]]
+version = "0.11.5"
+backend = "github:shell-pool/shpool"
+
+[tools."github:shell-pool/shpool".options]
 asset_pattern = "shpool-x86_64-unknown-linux-gnu.tar.gz"
 
 [tools."github:shell-pool/shpool"."platforms.linux-x64"]
@@ -378,17 +414,29 @@ checksum = "sha256:490b3a3b71bd32c2860ac23348fd45a7eb78524205a6b7a7435fc9b24c6e5
 url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-x86_64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610796"
 
-[[tools."github:shell-pool/shpool"]]
-version = "0.11.5"
-backend = "github:shell-pool/shpool"
+[[tools.glab]]
+version = "1.121.0"
+backend = "gitlab:gitlab-org/cli"
 
-[tools."github:shell-pool/shpool".options]
-asset_pattern = "shpool-aarch64-unknown-linux-gnu.tar.gz"
+[tools.glab."platforms.linux-arm64"]
+checksum = "sha256:e7590447b0c4d71f8793411f62cee41046556f94f9ed8e6d7c435a228a889530"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_linux_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_linux_arm64%2Etar%2Egz"
 
-[tools."github:shell-pool/shpool"."platforms.linux-arm64"]
-checksum = "sha256:3bee99f36ddfa01e87edc0186b469bd796917bff8ca420101b574bf75b338c0f"
-url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570612237"
+[tools.glab."platforms.linux-x64"]
+checksum = "sha256:52266084418da237222a2146a7fd82b0ac9be263133efeb296fe3b12b6bfd48f"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_linux_amd64%2Etar%2Egz"
+
+[tools.glab."platforms.macos-arm64"]
+checksum = "sha256:b097f05b09614938de267f23465c8215d9ddbebc264232604eee2b63120746e4"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_darwin_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_darwin_arm64%2Etar%2Egz"
+
+[tools.glab."platforms.macos-x64"]
+checksum = "sha256:1f4cb60533a7a43b49f82afae7541bbad5bd530cb8a0571d0c3346aa17196dd5"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_darwin_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_darwin_amd64%2Etar%2Egz"
 
 [[tools.go]]
 version = "1.26.5"
