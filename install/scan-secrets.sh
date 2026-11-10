@@ -55,7 +55,7 @@ LIST="$WORK.files"
 REPORT="$WORK.report"
 BLOB="$WORK.blob"
 : >"$REPORT"
-trap 'rm -f "$LIST" "$REPORT" "$BLOB"' EXIT INT TERM
+trap 'rm -f "$LIST" "$REPORT" "$BLOB" "$WORK.patterns"' EXIT INT TERM
 
 # ------------------------------------------------------------- file list ----
 
@@ -89,10 +89,30 @@ record() {
   printf '%s|%s\n' "$1" "$2" >>"$REPORT"
 }
 
+# The public patterns live below. A host can add private patterns, such as an
+# employer hostname, in a file outside the repo. Same format: desc|regex.
+LOCAL_PATTERNS="${DOTFILES_SCAN_PATTERNS:-${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/scan-patterns}"
+PATTERNS="$WORK.patterns"
+
 # ---------------------------------------------------------------- content ----
 #
 # One pass over each file, every pattern applied to the same content. This
 # keeps the staged read to a single git call per file.
+
+cat >"$PATTERNS" <<'PATTERNS'
+GitHub token|gh[pousr]_[A-Za-z0-9]{16,}
+GitLab token|glpat-[A-Za-z0-9_-]{16,}
+OpenAI key|sk-[A-Za-z0-9]{32,}
+Anthropic key|sk-ant-[A-Za-z0-9_-]{20,}
+AWS access key|AKIA[A-Z0-9]{16}
+Slack token|xox[abprs]-[A-Za-z0-9-]{10,}
+private key block|BEGIN (RSA|OPENSSH|DSA|EC|PGP) PRIVATE KEY
+literal credential value|"(api_?key|apiKey|token|secret|password)"[[:space:]]*:[[:space:]]*"[^"$!][^"]{12,}"
+internal hostname|[A-Za-z0-9-]+\.(internal|corp|intranet)\b
+PATTERNS
+if [ -f "$LOCAL_PATTERNS" ]; then
+  grep -v '^#' "$LOCAL_PATTERNS" >>"$PATTERNS" || :
+fi
 
 while read -r f; do
   [ -n "$f" ] || continue
@@ -106,17 +126,7 @@ while read -r f; do
     printf '%s\n' "$hits" | while IFS= read -r hit; do
       record "$desc" "$f:$hit"
     done
-  done <<'PATTERNS'
-GitHub token|gh[pousr]_[A-Za-z0-9]{16,}
-GitLab token|glpat-[A-Za-z0-9_-]{16,}
-OpenAI key|sk-[A-Za-z0-9]{32,}
-Anthropic key|sk-ant-[A-Za-z0-9_-]{20,}
-AWS access key|AKIA[A-Z0-9]{16}
-Slack token|xox[abprs]-[A-Za-z0-9-]{10,}
-private key block|BEGIN (RSA|OPENSSH|DSA|EC|PGP) PRIVATE KEY
-literal credential value|"(api_?key|apiKey|token|secret|password)"[[:space:]]*:[[:space:]]*"[^"$!][^"]{12,}"
-internal hostname|[A-Za-z0-9-]+\.(internal|corp|intranet)\b
-PATTERNS
+  done <"$PATTERNS"
 done <"$LIST"
 
 # ------------------------------------------------------------ pi runtime ----

@@ -284,10 +284,15 @@ as a `pre-commit` hook, and `doctor` runs it too.
 ./bootstrap.sh scan          # scan by hand
 ```
 
-The scan looks for GitHub, GitLab, OpenAI, Anthropic, AWS, Slack, and pi
-provider tokens, private key blocks, a literal value in an `apiKey` field, an
+The scan looks for GitHub, GitLab, OpenAI, Anthropic, AWS, and Slack
+tokens, private key blocks, a literal value in an `apiKey` field, an
 internal hostname, and any pi file that carries state. An `$ENV_VAR` or a
 `!command` reference is a safe value and never triggers it.
+
+The scan also reads `~/.config/dotfiles/scan-patterns` when that file
+exists. The file stays outside the repo, so an employer hostname or a
+private token prefix never reaches a commit. Each line has the format
+`description|regex`. `DOTFILES_SCAN_PATTERNS` sets a different path.
 
 ## A network home
 
