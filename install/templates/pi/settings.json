@@ -5,6 +5,12 @@
   "packages": [
     "npm:pi-lens",
     "git:github.com/dominicfmazza/pi-ste",
-    "npm:@tintinweb/pi-tasks"
-  ]
+    "npm:@tintinweb/pi-tasks",
+    "npm:pi-vim-editor"
+  ],
+  "showHardwareCursor": true,
+  "vimEditor": {
+    "cursorShape": true,
+    "clipboard": "unnamedplus"
+  }
 }

@@ -25,6 +25,7 @@ this tree into `~/.pi/agent/`.
 | `npm:pi-lens` | LSP diagnostics, lint runners, and code navigation tools. |
 | `git:github.com/dominicfmazza/pi-ste` | The Simplified Technical English writing mode. |
 | `npm:@tintinweb/pi-tasks` | A task list tool for multi-step work. |
+| `npm:pi-vim-editor` | Vim modal editing in the prompt. The cursor shape follows the mode. Yanks and deletes go to the system clipboard. |
 
 The agents declare no `model`. Each one inherits the model of the parent
 session, so they work on any host and any provider.

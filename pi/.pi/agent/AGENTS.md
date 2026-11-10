@@ -99,3 +99,5 @@ Do not add:
 - Any content that does not help a reader understand the change.
 
 Link the ticket ID in the body when one exists.
+
+Assign every MR to me. Ask me who reviews it. Do not choose a reviewer.

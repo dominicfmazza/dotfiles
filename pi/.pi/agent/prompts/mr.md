@@ -20,3 +20,6 @@ Do not include test output, timing data, coverage numbers, or development
 history. Link the ticket ID.
 
 Show me the title and body before you create the MR.
+
+Ask me who reviews the MR. Do not pick a reviewer yourself. Assign the MR to
+me.
