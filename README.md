@@ -349,6 +349,19 @@ file there.
 Set `GITHUB_TOKEN` before a full run. Set `DOTFILES_TEST_BASE` to test
 another distribution, for example `ubuntu:24.04`.
 
+### Neovim specs
+
+The Lua modules under `nvim/.config/nvim/lua` have plenary specs. They run
+headless against a vault in a temp directory, so no real note is touched.
+
+```sh
+mise run spec                              # every spec
+nvim/.config/nvim/spec/run.sh <spec-file>  # one spec
+```
+
+The specs need the plugins on disk, so run `mise run install` first on a new
+host. `spec/helper.lua` holds the vault builders and the reset between specs.
+
 ## Terminals
 
 Three terminal configs share one look: the vague palette and Hack Nerd Font.

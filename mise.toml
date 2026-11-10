@@ -71,6 +71,10 @@ run = "sh install/run.sh unlink"
 description = "Check the repo for a leaked credential"
 run = "sh install/scan-secrets.sh"
 
+[tasks.spec]
+description = "Run the Neovim specs"
+run = "sh nvim/.config/nvim/spec/run.sh"
+
 [tasks.lock]
 description = "Write mise.lock for every profile and platform"
 env = { DOTFILES_MISE = "{{mise_bin}}", DOTFILES_REPO = "{{config_root}}" }

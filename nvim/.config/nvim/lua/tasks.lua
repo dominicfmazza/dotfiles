@@ -24,8 +24,9 @@ M.config = {
   order = { " ", "/", "x", "-" },
   --- Statuses that count as closed.
   closed = { x = true, ["-"] = true },
-  --- Status used by the "complete" action.
+  --- Statuses the "complete" and the "cancel" actions write.
   done = "x",
+  cancelled = "-",
   --- Add the `✅ <date>` field when a task closes.
   done_date = true,
   --- Add the `➕ <date>` field to a new task.
@@ -144,15 +145,16 @@ M.config = {
       open = "o",
       add = "a",
       edit = "e",
-      cut = "x",
-      --- Shifted, so plain `p` keeps the project key.
-      paste = "P",
+      done = "d",
+      cancel = "x",
+      cut = "D",
+      paste = "p",
       group = "g",
       filter = "f",
       search = "/",
       refresh = "r",
-      project = "p",
-      note_kind = "d",
+      project = "P",
+      note_kind = "K",
       next = "<C-n>",
       prev = "<C-p>",
       help = "?",
@@ -209,8 +211,9 @@ M.config = {
     --- reads it, so a literal `?` cannot go into the query. The alt chord
     --- stays as a second bind.
     help = { "?", "<M-?>" },
-    --- Set the status to done.
+    --- Set the status to done, or to cancelled.
     done = "ctrl-x",
+    cancel = "ctrl-d",
     --- Step the status through `order`.
     cycle = "ctrl-r",
     --- Add the typed query as a task in today's note.
@@ -689,14 +692,17 @@ end
 ---@return integer stamp
 local function daily_ref(offset)
   local stamp = os.time() + offset * 86400
-  local ok, daily = pcall(require, "obsidian.daily")
-  if ok then
-    local path, id = daily.daily_note_path(stamp)
-    local rel = tostring(path):sub(#vault_root() + 2)
-    return rel, id, stamp
-  end
-  local id = tostring(os.date(M.config.date_format, stamp))
-  return vim.fs.joinpath(M.daily_folder(), id .. ".md"), id, stamp
+
+  -- `daily_note_path` reads the obsidian workspace, which is absent until
+  -- `obsidian.setup` runs, so the call needs the guard too.
+  local ok, path, id = pcall(function()
+    local p, i = require("obsidian.daily").daily_note_path(stamp)
+    return p, i
+  end)
+  if ok and path and id then return tostring(path):sub(#vault_root() + 2), id, stamp end
+
+  local fallback = tostring(os.date(M.config.date_format, stamp))
+  return vim.fs.joinpath(M.daily_folder(), fallback .. ".md"), fallback, stamp
 end
 
 --- Does a path match one of the `exclude` globs?
@@ -1760,12 +1766,13 @@ local function board_render(opts)
     local want_task = board.focus
     local want_group = board.focus_group
     if want_task or want_group then
-      for i, entry in pairs(index) do
-        if want_task and entry.task and entry.task.file == want_task.file and entry.task.lnum == want_task.lnum then
+      for i = 1, #lines do
+        local entry = index[i]
+        if entry and want_task and entry.task and entry.task.file == want_task.file and entry.task.lnum == want_task.lnum then
           row = i
           break
         end
-        if not want_task and want_group and not entry.task and entry.group.key == want_group then
+        if entry and not want_task and want_group and not entry.task and entry.group.key == want_group then
           row = i
           break
         end
@@ -2016,6 +2023,36 @@ function M.board_toggle(opts)
     })
   end, "x")
 
+  local function status_keys(status)
+    local function normal()
+      local entry, row = board_entry()
+      if not entry then return end
+      board_remember(entry, row)
+      if entry.task then
+        M.set_status(vim.fs.joinpath(vault_root(), entry.task.file), entry.task.lnum, status)
+      elseif #entry.group.tasks > 0 then
+        M.set_status_many(entry.group.tasks, status)
+      end
+      board_render()
+    end
+
+    local function visual()
+      local tasks, row = selected_tasks()
+      if #tasks == 0 then return end
+      board.row, board.focus = row, tasks[1]
+      M.set_status_many(tasks, status)
+      board_render()
+    end
+
+    return normal, visual
+  end
+
+  for key, status in pairs { [keys.done] = M.config.done, [keys.cancel] = M.config.cancelled } do
+    local normal, visual = status_keys(status)
+    map(key, normal)
+    map(key, visual, "x")
+  end
+
   -- Open the note behind the row. A pinned daily note is created first.
   map(keys.open, function()
     local entry = board_entry()
@@ -2104,7 +2141,7 @@ function M.board_toggle(opts)
   map(keys.cut, function()
     local tasks, row = selected_tasks()
     if #tasks == 0 then return end
-    board.row, board.focus = row, nil
+    board.row, board.focus, board.focus_group = row, nil, nil
     local count = M.cut(tasks)
     if count == 0 then return end
     vim.notify(string.format("Cut %d task%s", count, count == 1 and "" or "s"), vim.log.levels.INFO, { title = "tasks.lua" })
@@ -2172,6 +2209,7 @@ function M.board_toggle(opts)
   end)
 
   map(keys.filter, function()
+    board_remember(board_entry())
     board.open_only = not board.open_only
     board_render()
   end)
@@ -2182,7 +2220,10 @@ function M.board_toggle(opts)
     M.picker { open_only = open_only }
   end)
 
-  map(keys.refresh, function() board_render() end)
+  map(keys.refresh, function()
+    board_remember(board_entry())
+    board_render()
+  end)
   map(keys.next, function() board_jump(1) end)
   map(keys.prev, function() board_jump(-1) end)
   map(keys.help, function() M.help_toggle(cfg.zindex, "board") end)
@@ -2220,6 +2261,8 @@ local function help_sections(context)
         binds = {
           { key_label(keys.toggle), "cycle status: " .. order },
           { key_label(keys.menu), "open the status menu" },
+          { key_label(keys.done), "mark done, stamp the date" },
+          { key_label(keys.cancel), "mark cancelled" },
           { key_label(keys.edit), "edit the task text" },
           { key_label(keys.cut), "cut the task" },
           { key_label(keys.paste), "paste the cut tasks here" },
@@ -2232,6 +2275,8 @@ local function help_sections(context)
         binds = {
           { key_label(keys.menu), "project: pick the kind. daily: add a task" },
           { key_label(keys.toggle), "cycle every task in the group" },
+          { key_label(keys.done), "mark every task in the group done" },
+          { key_label(keys.cancel), "mark every task in the group cancelled" },
           { key_label(keys.add), "add a task to the group" },
           { key_label(keys.note_kind), "step the project kind" },
           { key_label(keys.edit), "rename the project, keeping the file name" },
@@ -2246,6 +2291,8 @@ local function help_sections(context)
           { "V", "start a line selection" },
           { key_label(keys.toggle), "cycle every task in the selection" },
           { key_label(keys.menu), "set one status for the selection" },
+          { key_label(keys.done), "mark the selection done" },
+          { key_label(keys.cancel), "mark the selection cancelled" },
           { key_label(keys.cut), "cut every task in the selection" },
         },
       },
@@ -2276,6 +2323,7 @@ local function help_sections(context)
       group = "Task",
       binds = {
         { key_label(keys.done), "mark done, stamp the date" },
+        { key_label(keys.cancel), "mark cancelled" },
         { key_label(keys.cycle), "cycle status: " .. order },
         { key_label(keys.add), "add the query as a task today" },
       },
@@ -2523,6 +2571,7 @@ function M.picker(opts)
     ["alt-h"] = false,
     ["alt-f"] = false,
     [keys.done] = status_action(M.config.done, "complete"),
+    [keys.cancel] = status_action(M.config.cancelled, "cancel"),
     [keys.cycle] = status_action(nil, "cycle status"),
     [keys.add] = {
       fn = function(selected) M.add(selected and selected[1] or "") end,
