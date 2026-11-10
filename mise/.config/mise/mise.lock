@@ -77,28 +77,28 @@ url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/asset
 provenance = "github-attestations"
 
 [[tools."aqua:firecow/gitlab-ci-local"]]
-version = "4.77.0"
+version = "4.77.1"
 backend = "aqua:firecow/gitlab-ci-local"
 
 [tools."aqua:firecow/gitlab-ci-local"."platforms.linux-arm64"]
-checksum = "sha256:a79af7cd1b4bf51c8449e3a94e50b77e8cbff62a484747f420d1b581094ae959"
-url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134950"
+checksum = "sha256:002d19660af7e9e3154ccd26d4d2b1be04e4045486da430178636999b7ce9c00"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.1/gitlab-ci-local-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/709031715"
 
 [tools."aqua:firecow/gitlab-ci-local"."platforms.linux-x64"]
-checksum = "sha256:ecfdaba50006365d63b1e6825a3aa088391975edc2b0ab8e8ce03b92e9e7c9b1"
-url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134917"
+checksum = "sha256:bdf795f48ea29a0d175db4637c643cb016cfc1e5c0c412fe024d1b871fc465d0"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.1/gitlab-ci-local-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/709031572"
 
 [tools."aqua:firecow/gitlab-ci-local"."platforms.macos-arm64"]
-checksum = "sha256:5ea3880bf3b689aad8ae4d4065282580587ca7d54c23829973a06cc1afa3a13f"
-url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134918"
+checksum = "sha256:b7b1d82d37e560eb9121df6397e127b556a993475fe5490e6f9228fddc5c71ce"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.1/gitlab-ci-local-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/709031579"
 
 [tools."aqua:firecow/gitlab-ci-local"."platforms.macos-x64"]
-checksum = "sha256:5ef1cebc1086dc2cd3ee4c2da12f271bce8bc6ecde3475cf89004e896043f7c6"
-url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.0/gitlab-ci-local-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/673134920"
+checksum = "sha256:772d726d5aa936bd232b6febbe7b41cb9eb83e36a32c9af22915bd99f80b5778"
+url = "https://github.com/firecow/gitlab-ci-local/releases/download/4.77.1/gitlab-ci-local-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/firecow/gitlab-ci-local/releases/assets/709031577"
 
 [[tools."aqua:google/yamlfmt"]]
 version = "0.21.0"
@@ -200,7 +200,7 @@ backend = "cargo:tree-sitter-cli"
 default-features = "false"
 
 [[tools."cargo:tuicr"]]
-version = "0.27.0"
+version = "0.28.0"
 backend = "cargo:tuicr"
 
 [[tools.cmake]]
@@ -228,31 +228,31 @@ version = "2.33.0"
 backend = "pypi:conan"
 
 [[tools.dua]]
-version = "2.46.0"
+version = "3.0.0"
 backend = "aqua:Byron/dua-cli"
 
 [tools.dua."platforms.linux-arm64"]
-checksum = "sha256:a7ba6bce1f1d16392b4c9f385e7439deda71627ed3c55eb09d5dfcbe6b481a58"
-url = "https://github.com/Byron/dua-cli/releases/download/v2.46.0/dua-v2.46.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/644782913"
+checksum = "sha256:642ce5d1ca43ec7504c9452d1d662a02aeb5f451d7fc0093c81c1580f50577f2"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.0.0/dua-v3.0.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/701241019"
 provenance = "github-attestations"
 
 [tools.dua."platforms.linux-x64"]
-checksum = "sha256:4f284a388a063a99f938c6e0f5ea8d932868e1f9a4224622d97488f4ec671b41"
-url = "https://github.com/Byron/dua-cli/releases/download/v2.46.0/dua-v2.46.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/644781322"
+checksum = "sha256:59438b0934a521dd4cf2896fa42046023df60e1c25812a07cef913dc2b2d103f"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.0.0/dua-v3.0.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/701237992"
 provenance = "github-attestations"
 
 [tools.dua."platforms.macos-arm64"]
-checksum = "sha256:1fe7c6bd3cc1f3d37ee78d22a9f5ec5bd6d33eb24e5c8bf5864aa7efa03f8324"
-url = "https://github.com/Byron/dua-cli/releases/download/v2.46.0/dua-v2.46.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/644782386"
+checksum = "sha256:299cd781fbe7ab1d2c0147adf932141b2ace73fad865c333d643a0c89bf06b5c"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.0.0/dua-v3.0.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/701239727"
 provenance = "github-attestations"
 
 [tools.dua."platforms.macos-x64"]
-checksum = "sha256:1fe7c6bd3cc1f3d37ee78d22a9f5ec5bd6d33eb24e5c8bf5864aa7efa03f8324"
-url = "https://github.com/Byron/dua-cli/releases/download/v2.46.0/dua-v2.46.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/644782386"
+checksum = "sha256:299cd781fbe7ab1d2c0147adf932141b2ace73fad865c333d643a0c89bf06b5c"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.0.0/dua-v3.0.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/Byron/dua-cli/releases/assets/701239727"
 provenance = "github-attestations"
 
 [[tools.eza]]
@@ -313,31 +313,31 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.74.0/fzf-0.74.0-darw
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/468106579"
 
 [[tools.gh]]
-version = "2.103.0"
+version = "2.103.3"
 backend = "aqua:cli/cli"
 
 [tools.gh."platforms.linux-arm64"]
-checksum = "sha256:7f322df34e624d14f5ec0c4acb121fd6dfa14392fdbbd1066aa8e0a05ac3721e"
-url = "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/662956401"
+checksum = "sha256:ee32df2323c8847f5fac6cb6b4b69ca75828e9329a8f22f677021f7b3306ce63"
+url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195636"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:fdd768eb70f6409f80fcfa9f3a1c0adf0fc98d827ab3ce0bed2ac22762c5d786"
-url = "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/662956379"
+checksum = "sha256:4c806978ffce1cec70853302a56d70ac6da4f19bae7adca4e1a8ab00633dd91d"
+url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195621"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:54be566e9f614bea5de8021e95b9ad33dfee3b9d2ea120c9c294c00defaa5014"
-url = "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/662956481"
+checksum = "sha256:d700207eae9ae98fe2b89535c2c087c07823d4628c56364695a5a07ef311c062"
+url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195704"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64"]
-checksum = "sha256:64d1734941f104f996271c820daa50e96902c2618f9b4c1e63c41519517a9c6b"
-url = "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/662956458"
+checksum = "sha256:a2f86418f4350ae6e9ec60d5000bdf7665728436946a97fc27fe50e6ae752682"
+url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195693"
 provenance = "github-attestations"
 
 [[tools."github:kovidgoyal/kitty"]]
@@ -345,12 +345,17 @@ version = "0.49.2"
 backend = "github:kovidgoyal/kitty"
 
 [tools."github:kovidgoyal/kitty".options]
-asset_pattern = "kitty-{{ version }}-arm64.txz"
+asset_pattern = "kitty-{{ version }}.dmg"
 
-[tools."github:kovidgoyal/kitty"."platforms.linux-arm64"]
-checksum = "sha256:0c81a995614426cccf0fecaf7d104d47cd63bbccf173d14976e9f92e3d60fce6"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2-arm64.txz"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305555"
+[tools."github:kovidgoyal/kitty"."platforms.macos-arm64"]
+checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
+
+[tools."github:kovidgoyal/kitty"."platforms.macos-x64"]
+checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
 
 [[tools."github:kovidgoyal/kitty"]]
 version = "0.49.2"
@@ -369,17 +374,12 @@ version = "0.49.2"
 backend = "github:kovidgoyal/kitty"
 
 [tools."github:kovidgoyal/kitty".options]
-asset_pattern = "kitty-{{ version }}.dmg"
+asset_pattern = "kitty-{{ version }}-arm64.txz"
 
-[tools."github:kovidgoyal/kitty"."platforms.macos-arm64"]
-checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
-
-[tools."github:kovidgoyal/kitty"."platforms.macos-x64"]
-checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
+[tools."github:kovidgoyal/kitty"."platforms.linux-arm64"]
+checksum = "sha256:0c81a995614426cccf0fecaf7d104d47cd63bbccf173d14976e9f92e3d60fce6"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2-arm64.txz"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305555"
 
 [[tools."github:shell-pool/shpool"]]
 version = "0.11.5"
@@ -415,28 +415,28 @@ url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-x86
 url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610796"
 
 [[tools.glab]]
-version = "1.121.0"
+version = "1.128.0"
 backend = "gitlab:gitlab-org/cli"
 
 [tools.glab."platforms.linux-arm64"]
-checksum = "sha256:e7590447b0c4d71f8793411f62cee41046556f94f9ed8e6d7c435a228a889530"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_linux_arm64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_linux_arm64%2Etar%2Egz"
+checksum = "sha256:60d0512085a8c1be7c5ef51aa7e4ee28213444cea0376b3260707d90489199ea"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.128.0/downloads/glab_1.128.0_linux_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E128%2E0/glab_1%2E128%2E0_linux_arm64%2Etar%2Egz"
 
 [tools.glab."platforms.linux-x64"]
-checksum = "sha256:52266084418da237222a2146a7fd82b0ac9be263133efeb296fe3b12b6bfd48f"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_linux_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_linux_amd64%2Etar%2Egz"
+checksum = "sha256:bc024819e7598b19429a199cd87f640d98b2b67416d8ad796f19e4260b57a7c7"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.128.0/downloads/glab_1.128.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E128%2E0/glab_1%2E128%2E0_linux_amd64%2Etar%2Egz"
 
 [tools.glab."platforms.macos-arm64"]
-checksum = "sha256:b097f05b09614938de267f23465c8215d9ddbebc264232604eee2b63120746e4"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_darwin_arm64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_darwin_arm64%2Etar%2Egz"
+checksum = "sha256:541cdde6a0f706b4b69fed9fb558b421a361f63408d072d78ffdf304aee04248"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.128.0/downloads/glab_1.128.0_darwin_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E128%2E0/glab_1%2E128%2E0_darwin_arm64%2Etar%2Egz"
 
 [tools.glab."platforms.macos-x64"]
-checksum = "sha256:1f4cb60533a7a43b49f82afae7541bbad5bd530cb8a0571d0c3346aa17196dd5"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.121.0/downloads/glab_1.121.0_darwin_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E121%2E0/glab_1%2E121%2E0_darwin_amd64%2Etar%2Egz"
+checksum = "sha256:741f8ce806751cf3e6381acb39284dbe0eb8d5c44a3f4ab6bf78fd91eb362e0b"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.128.0/downloads/glab_1.128.0_darwin_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E128%2E0/glab_1%2E128%2E0_darwin_amd64%2Etar%2Egz"
 
 [[tools.go]]
 version = "1.26.5"
@@ -469,6 +469,7 @@ url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.macos-arm64"]
+checksum = "blake3:ebbb9634a6728ea899907e0e48dacbc37925dcf844e89033c0e2053254f554f0"
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.macos-x64"]
@@ -721,28 +722,28 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.rclone]]
-version = "1.75.2"
+version = "1.76.0"
 backend = "aqua:rclone/rclone"
 
 [tools.rclone."platforms.linux-arm64"]
-checksum = "sha256:7e1e8d69654941b7b7df84ee74c5f7fb09cce7d5496947fb7bf16b55ff427d10"
-url = "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-linux-arm64.zip"
-url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/624698085"
+checksum = "sha256:ee169016675e23a69d77240565133ff7dbc9b33d16fa8f7053d4af39f1eaeb78"
+url = "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-linux-arm64.zip"
+url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717754279"
 
 [tools.rclone."platforms.linux-x64"]
-checksum = "sha256:349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702"
-url = "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-linux-amd64.zip"
-url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/624695998"
+checksum = "sha256:b00f00b3266c3764413afe599d3ec316f6f43b3e0ea8a0bc1d186d2133e46df7"
+url = "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-linux-amd64.zip"
+url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717751926"
 
 [tools.rclone."platforms.macos-arm64"]
-checksum = "sha256:610ab7d48615135dfc60b763858b11a426a0d3d1160c1bb76fb0ae6011b02edd"
-url = "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-osx-arm64.zip"
-url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/624713742"
+checksum = "sha256:e72dc90b70f4947a7b72b61bde4a4fbba5777b2874fb448951ffdde67ebd0ab7"
+url = "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-osx-arm64.zip"
+url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717771561"
 
 [tools.rclone."platforms.macos-x64"]
-checksum = "sha256:574e1f31cf1c464e5fb0325cb66fcbdeaf1efa1802bd9b17f13c256fd74b6561"
-url = "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-osx-amd64.zip"
-url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/624713102"
+checksum = "sha256:4f5835733d52b818340f97b1fc0348a70461534d123363a183ca2b660219595a"
+url = "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-osx-amd64.zip"
+url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717770733"
 
 [[tools.ripgrep]]
 version = "15.2.0"
@@ -797,28 +798,28 @@ checksum = "sha256:e2e812e783771159bf758fd4e55d6dc9bb08f63e2af2c63d212721807a02c
 url = "https://releases.hashicorp.com/terraform/1.15.8/terraform_1.15.8_darwin_amd64.zip"
 
 [[tools.tmux]]
-version = "3.7c"
+version = "3.8"
 backend = "aqua:tmux/tmux-builds"
 
 [tools.tmux."platforms.linux-arm64"]
-checksum = "sha256:29dcb978da2a4b0cf6790f9e004865dac239a3ba03bbf776dddacce23d03831b"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.7c/tmux-3.7c-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/528734863"
+checksum = "sha256:f399311b1159705e69839eaf4f6f68c8b8540dc3a8538b87c30dedb9c3c7fc23"
+url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688993"
 
 [tools.tmux."platforms.linux-x64"]
-checksum = "sha256:cc56bd1cc873eb6089c615f0496b072385bda8a6d944069f38564a5d49c128aa"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.7c/tmux-3.7c-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/528734864"
+checksum = "sha256:147849ff18b62a8aa3d5d8f75dd07c3f9fdfad529f932236afdec838fc1d15e1"
+url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688991"
 
 [tools.tmux."platforms.macos-arm64"]
-checksum = "sha256:0a763dd0380aa980d239509654da1bc7455843706a3c050f6709c8cd2e13d12d"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.7c/tmux-3.7c-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/528734861"
+checksum = "sha256:ec926bbf28ddf55d0dc7c9791d43e03e251ddab392d763f7fbb38d4b8408d051"
+url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688988"
 
 [tools.tmux."platforms.macos-x64"]
-checksum = "sha256:1c21f9ade964e4a539be05ffe3a4e95854ab76a0a9c4c05d0ffbe7fc6c4d783f"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.7c/tmux-3.7c-macos-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/528734867"
+checksum = "sha256:e7b92e51d9e9610ce80d1c477da1e6ff6a6398ea6b6b4d4ff7b19cf60f594555"
+url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688994"
 
 [[tools.trivy]]
 version = "0.72.0"
