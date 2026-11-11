@@ -466,6 +466,7 @@ backend = "http:hack-nerd-font"
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.linux-x64"]
+checksum = "blake3:ebbb9634a6728ea899907e0e48dacbc37925dcf844e89033c0e2053254f554f0"
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.macos-arm64"]
@@ -946,6 +947,30 @@ checksum = "sha256:c4c4de482da9ccdd076dc4fb5cfe7b740609029385c72f58606be31536023
 url = "https://github.com/astral-sh/uv/releases/download/0.11.29/uv-x86_64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/478261331"
 provenance = "github-attestations"
+
+[[tools.worktrunk]]
+version = "0.81.0"
+backend = "packslip:github.com/max-sixty/worktrunk"
+
+[tools.worktrunk."platforms.linux-arm64"]
+checksum = "sha256:7a334d2e64c577afd0247e2411eff673360ab1f18897564f2d2e5d5374fbd74b"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.81.0/worktrunk-aarch64-unknown-linux-musl.tar.xz"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
+
+[tools.worktrunk."platforms.linux-x64"]
+checksum = "sha256:0c253f216985ce9cd7b202a11606b5ce6aa934b1019fd1fbb9b7ce2b47b1c74a"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.81.0/worktrunk-x86_64-unknown-linux-musl.tar.xz"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
+
+[tools.worktrunk."platforms.macos-arm64"]
+checksum = "sha256:b9c3f2f8071554cf88500466d65d35e18ad5edad5762479a1f14bcddd5ab7882"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.81.0/worktrunk-aarch64-apple-darwin.tar.xz"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
+
+[tools.worktrunk."platforms.macos-x64"]
+checksum = "sha256:211fa3585afa0ce243de0f007fbe2d8b86c5c88c85eda17d09311b32e8533714"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.81.0/worktrunk-x86_64-apple-darwin.tar.xz"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 
 [[tools.yazi]]
 version = "26.5.6"

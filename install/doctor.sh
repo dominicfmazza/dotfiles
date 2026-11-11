@@ -78,7 +78,7 @@ if [ -x "$MISE_BIN" ]; then
 else
   fail "mise is missing"
 fi
-for t in nvim fzf rg fd bat jq eza zoxide lazygit yazi oh-my-posh; do check_bin "$t"; done
+for t in nvim fzf rg fd bat jq eza zoxide lazygit yazi oh-my-posh wt; do check_bin "$t"; done
 
 if have clang; then
   ok "clang $(tool_version clang --version)"

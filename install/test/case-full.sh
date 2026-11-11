@@ -29,7 +29,7 @@ check "mise config parses" "$HOME/.local/bin/mise" config >/dev/null
 
 echo
 echo "=== 3. core tools resolve through the shims"
-for t in fzf fd rg bat jq eza zoxide lazygit yazi oh-my-posh sk tldr; do
+for t in fzf fd rg bat jq eza zoxide lazygit yazi oh-my-posh sk tldr wt; do
   check "$t" sh -c "PATH=\"\$HOME/.local/share/mise/shims:\$PATH\" command -v $t >/dev/null"
 done
 
@@ -89,7 +89,7 @@ echo "=== 8. doctor is healthy"
 ./bootstrap.sh doctor >/tmp/doctor.log 2>&1 || true
 cat /tmp/doctor.log
 check "doctor reports healthy" grep -q healthy /tmp/doctor.log
-check "doctor finds every core tool" sh -c '! grep -qE "(fzf|rg|fd|bat|jq|eza|zoxide|lazygit|yazi|oh-my-posh|nvim) is missing" /tmp/doctor.log'
+check "doctor finds every core tool" sh -c '! grep -qE "(fzf|rg|fd|bat|jq|eza|zoxide|lazygit|yazi|oh-my-posh|nvim|wt) is missing" /tmp/doctor.log'
 
 echo
 echo "=== 9. every formatter and language server resolves"

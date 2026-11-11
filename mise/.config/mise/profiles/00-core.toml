@@ -20,6 +20,8 @@ zoxide = "0.10.0"
 lazygit = "0.63.1"
 yazi = "26.5.6"
 mutagen = "0.18.1"
+# wt manages git worktrees. The config is in worktrunk/.config/worktrunk.
+worktrunk = "0.81.0"
 
 # The ubi backend is deprecated for removal in mise 2027.1, and github: is
 # the replacement. Two blockers keep some entries on ubi:

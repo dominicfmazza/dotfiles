@@ -59,6 +59,9 @@ export ZSH_AUTOSUGGEST_MANUAL_REBIND=on
 # .zshenv points ZSH_COMPDUMP at local disk when the home is remote.
 autoload -Uz compinit && compinit -d "${ZSH_COMPDUMP:-$HOME/.zcompdump}"
 
+# The wt function lets `wt switch` change the directory of this shell.
+(( $+commands[wt] )) && eval "$(wt config shell init zsh)"
+
 bindkey '^f' autosuggest-accept
 VI_MODE_SET_CURSOR=true
 VI_MODE_RESET_PROMPT_ON_MODE_CHANGE=true

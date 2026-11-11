@@ -1,0 +1,8 @@
+# Worktrunk user config. See https://worktrunk.dev/config/.
+
+# sanitize turns `feat/ABC-1-x` into `feat-ABC-1-x`.
+# The path is outside the main clone, so git status and globs skip it.
+worktree-path = "~/repos/.worktrees/{{ repo }}/{{ branch | sanitize }}"
+
+[remove]
+delete-branch = true

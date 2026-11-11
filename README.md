@@ -71,7 +71,7 @@ it into the user font directory, so no root is needed. On WSL the terminal
 runs on Windows. Install the font on the Windows host in that case.
 
 mise supplies everything else: node, go, rust, python, uv, zig, cmake, fzf,
-fd, ripgrep, bat, jq, eza, zoxide, skim, lazygit, yazi, Neovim, every
+fd, ripgrep, bat, jq, eza, zoxide, skim, lazygit, yazi, worktrunk, Neovim, every
 language server, and every formatter.
 
 The host must have clang. tree-sitter, the treesitter parsers, and the
