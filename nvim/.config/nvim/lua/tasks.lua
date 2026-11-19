@@ -149,7 +149,8 @@ M.config = {
       cancel = "x",
       cut = "D",
       paste = "p",
-      group = "g",
+      --- Jump to Today. A `nowait` map on `g` blocks `gg`.
+      group = "t",
       filter = "f",
       search = "/",
       refresh = "r",
@@ -211,9 +212,9 @@ M.config = {
     --- reads it, so a literal `?` cannot go into the query. The alt chord
     --- stays as a second bind.
     help = { "?", "<M-?>" },
-    --- Set the status to done, or to cancelled.
-    done = "ctrl-x",
-    cancel = "ctrl-d",
+    --- Set the status to done, or to cancelled, like `d` and `x` on the board.
+    done = "ctrl-d",
+    cancel = "ctrl-x",
     --- Step the status through `order`.
     cycle = "ctrl-r",
     --- Add the typed query as a task in today's note.
