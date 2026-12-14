@@ -80,10 +80,18 @@ local function resolve_term_name(config)
   return config.name_prefix .. get_unique_wd_name(current_tab_cwd())
 end
 
+-- Every tab shares a terminal with a fixed name, so it has no owner tab.
+local function claim(term, config)
+  if config.name then return end
+  term.meta.tabs = term.meta.tabs or {}
+  term.meta.tabs[vim.api.nvim_get_current_tabpage()] = true
+end
+
 local function toggle_terminal(config, layout)
   local name = resolve_term_name(config)
   local server = ergoterm.find(function(term) return term.name == name end)
   if server then
+    claim(server, config)
     server:toggle()
     return
   end
@@ -91,13 +99,30 @@ local function toggle_terminal(config, layout)
   local term_opts = {
     layout = layout,
     name = name,
+    meta = {},
   }
 
   if config.cmd then term_opts.cmd = config.cmd end
   if config.cleanup_on_success ~= nil then term_opts.cleanup_on_success = config.cleanup_on_success end
 
-  ergoterm:new(term_opts)
+  claim(ergoterm:new(term_opts), config)
 end
+
+-- Tabs with the same cwd share a terminal. It stops when its last tab closes.
+vim.api.nvim_create_autocmd("TabClosed", {
+  group = vim.api.nvim_create_augroup("ErgoTermTabCleanup", { clear = true }),
+  callback = function()
+    for _, term in ipairs(ergoterm.get_all()) do
+      local tabs = term.meta and term.meta.tabs
+      if tabs then
+        for tab in pairs(tabs) do
+          if not vim.api.nvim_tabpage_is_valid(tab) then tabs[tab] = nil end
+        end
+        if next(tabs) == nil then term:cleanup { force = true } end
+      end
+    end
+  end,
+})
 
 local float_terminal_maps = {
   { lhs = "<M-g>", name_prefix = "lg-", cmd = "lazygit", cleanup_on_success = true, desc = "Open Lazygit window" },
