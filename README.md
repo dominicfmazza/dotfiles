@@ -25,7 +25,7 @@ The `install` command runs these steps in order:
 7. `ssh`: adds the shared SSH settings to `~/.ssh/config`, one time.
 8. `tools`: installs the tools of the profile from `mise.lock`.
 9. `neovim`: syncs the Neovim plugins from the lock file.
-10. `wm`: installs AeroSpace and simple-bar on macOS.
+10. `wm`: installs AeroSpace on macOS.
 11. `shell`: warms the zsh plugin cache and makes zsh the shell.
 
 Run it again at any time. Every step is idempotent.
@@ -401,21 +401,6 @@ On macOS the bootstrap installs AeroSpace with Homebrew
 first. The bootstrap never installs Homebrew, because Homebrew needs a
 privileged step, and this repo installs with no root. When brew is absent,
 the bootstrap prints the manual command.
-
-### The status bar
-
-Windows uses YASB to draw the bar. macOS uses
-[simple-bar](https://github.com/Jean-Tinland/simple-bar), a widget for the
-[Übersicht](https://github.com/felixhageloh/uebersicht) desktop layer.
-simple-bar has native AeroSpace support and shows on every screen. The
-bootstrap installs Übersicht as a cask, then clones simple-bar into the
-Übersicht widgets directory, the way it clones the antidote submodule.
-
-simple-bar reads its look from `~/.simplebarrc`, so the repo versions it in
-`simplebar/`. The config sets AeroSpace as the window manager, the YASB
-palette (`#242424` background, `#4cc2ff` accent), and a widget set matched to
-YASB: spaces and the front app on the left, and the clock, cpu, memory,
-battery, wifi, sound, and weather on the right.
 
 ### The modifier map
 

@@ -154,14 +154,7 @@ fi
 
 if [ "$PLATFORM" = darwin ]; then
   say "  ${C_DIM}window manager$C_OFF"
-  for app in AeroSpace Übersicht; do
-    if [ -d "/Applications/$app.app" ]; then ok "$app is installed"; else warn "$app is missing. Run: mise run install"; fi
-  done
-  if [ -d "$HOME/Library/Application Support/Übersicht/widgets/simple-bar/.git" ]; then
-    ok "simple-bar is present"
-  else
-    warn "simple-bar is missing. Run: mise run install"
-  fi
+  if [ -d /Applications/AeroSpace.app ]; then ok "AeroSpace is installed"; else warn "AeroSpace is missing. Run: mise run install"; fi
 fi
 
 say ''
