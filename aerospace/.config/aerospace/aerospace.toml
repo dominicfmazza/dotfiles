@@ -20,25 +20,7 @@ config-version = 2
 start-at-login = true
 auto-reload-config = true
 
-# simple-bar is the macOS status bar. It runs as an Übersicht widget and
-# reads AeroSpace state through the aerospace CLI. A hook makes the bar redraw
-# at once on a workspace or focus change.
-#
-# Both hooks call scripts/.local/bin/simple-bar-refresh. That script sends a
-# WIDGET_WANTS_REFRESH message to the Übersicht websocket bus through bash
-# /dev/tcp, so it needs no child process and costs about 0.01 s. A direct
-# osascript call cost 0.19 s, and a workspace switch fires both hooks, so the
-# space icons lagged.
-#
-# The path is absolute. AeroSpace runs a hook with a bare environment, so
-# ~/.local/bin is not on PATH.
 after-startup-command = []
-
-exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  '$HOME/.local/bin/simple-bar-refresh',
-]
 
 # whkd has no equivalent. Keep the macOS default off, so a stray cmd-h does
 # not hide a window out of the tree.
@@ -67,22 +49,12 @@ focus-follows-mouse.enabled = false
 # and AeroSpace rejects the config.
 on-focus-changed = [
   'move-mouse window-lazy-center',
-  'exec-and-forget $HOME/.local/bin/simple-bar-refresh',
 ]
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 key-mapping.preset = 'qwerty'
 
 # Gaps match komorebi.json: default_workspace_padding 5, container padding 5.
-# The top outer gap clears the simple-bar status bar, the way glazewm used
-# outer_gap.top 45px for yasb.
-#
-# The bar height is fixed (34px in the theme), but the space above it is not.
-# An external Dell puts the whole bar below the top edge, so the gap must hold
-# the bar plus a margin. The built-in Retina display keeps the bar inside the
-# menu bar strip, which macOS already excludes from the usable frame, so the
-# same value leaves a wide empty band. A per-monitor value fixes both.
-#
 # A monitor pattern is a case-insensitive regex on the display name. The last
 # entry is the default for a monitor that matches nothing.
 gaps.inner.horizontal = 5
@@ -91,8 +63,9 @@ gaps.outer.left =       5
 gaps.outer.right =      5
 gaps.outer.top = [
   { monitor."built-in" = 8 },
-  { monitor."dell" = 40 },
-  40,
+  { monitor."dell" = 20 },
+  { monitor."samsung" = 20 },
+  8,
 ]
 gaps.outer.bottom =     5
 
