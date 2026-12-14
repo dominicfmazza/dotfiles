@@ -179,13 +179,13 @@ echo "=== 6. seeds exist and hold no secret"
 check "hosts.sh" test -f "$HOME/.config/environments/hosts.sh"
 check "paths.sh" test -f "$HOME/.config/environments/paths.sh"
 check "langs.sh" test -f "$HOME/.config/environments/langs.sh"
-check "~/.env.json" test -f "$HOME/.env.json"
-check "no token leaked into the seed" sh -c '! grep -qE "glpat-|sk-" "$HOME/.env.json"'
+check "~/.env.local.yaml" test -f "$HOME/.env.local.yaml"
+check "no token leaked into the seed" sh -c '! grep -qE "glpat-|sk-" "$HOME/.env.local.yaml"'
 check "no CC override in langs.sh" sh -c '! grep -q "^export CC=" "$HOME/.config/environments/langs.sh"'
 
 echo
-echo "=== 6b. the env template names GITHUB_TOKEN"
-check "GITHUB_TOKEN key exists" grep -q GITHUB_TOKEN "$HOME/.env.json"
+echo "=== 6b. the env template holds no value"
+check "every line is a comment" sh -c '! grep -qv "^#" "$HOME/.env.local.yaml"'
 
 echo
 echo "=== 7. the link phase is idempotent"

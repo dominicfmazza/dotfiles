@@ -66,6 +66,17 @@ else
   printf '%s\n' "$out" | sed 's/^/    /' >&2
 fi
 if [ -e "$REPO_ROOT/.git/hooks/pre-commit" ]; then ok "the pre-commit scan hook is installed"; else warn "no pre-commit hook. Run: mise run link"; fi
+key="$XDG_CONFIG_HOME/sops/age/keys.txt"
+enc="$HOME/.secrets/env.sops.yaml"
+if [ ! -f "$key" ]; then
+  warn "no age key at $(pretty "$key"). Run: mise run step:secrets"
+elif [ ! -f "$enc" ]; then
+  warn "no shared secrets at $(pretty "$enc"). Run: mise run step:secrets"
+elif SOPS_AGE_KEY_FILE=$key "$MISE_BIN" x sops -- sops decrypt "$enc" >/dev/null 2>&1; then
+  ok "this host decrypts $(pretty "$enc")"
+else
+  fail "this host cannot decrypt $(pretty "$enc"). Add its key to .sops.yaml."
+fi
 
 say "  ${C_DIM}tools$C_OFF"
 check_bin zsh

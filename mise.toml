@@ -30,7 +30,7 @@ nvim_min = "0.13"
 tree_sitter_min = "0.26.1"
 
 # The steps of each command, in order.
-steps_install = "preflight submodules hooks prune link seed ssh tools shpool neovim wm shell"
+steps_install = "preflight submodules hooks prune link seed ssh tools secrets shpool neovim wm shell"
 steps_link = "preflight submodules hooks prune link seed ssh"
 
 [task_templates.cli]
@@ -74,6 +74,15 @@ run = "sh install/scan-secrets.sh"
 [tasks.spec]
 description = "Run the Neovim specs"
 run = "sh nvim/.config/nvim/spec/run.sh"
+
+[tasks."secrets:edit"]
+description = "Edit the shared secrets, then commit and push them"
+dir = "~/.secrets"
+run = """
+sops edit env.sops.yaml
+git add env.sops.yaml
+git diff --cached --quiet || { git commit -q -m "chore: update the secrets" && git push -q; }
+"""
 
 [tasks.lock]
 description = "Write mise.lock for every profile and platform"

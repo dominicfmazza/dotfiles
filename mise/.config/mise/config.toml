@@ -22,10 +22,16 @@ lockfile = true
 # line. TOML would otherwise read the next key as npm.<key>.
 npm.package_manager = "npm"
 
+# sops reads ~/.config/sops/age/keys.txt by default, but the built-in mise
+# decrypter does not. The secrets step makes the key.
+sops.age_key_file = "~/.config/sops/age/keys.txt"
+
 [env]
 UV_NATIVE_TLS = "true"
 NODE_OPTIONS = "--use-system-ca"
-_.file = "~/.env.json"
+# The shared secrets come first, so a host value overrides a shared value.
+# mise skips a file that does not exist.
+_.file = ["~/.secrets/env.sops.yaml", "~/.env.local.yaml"]
 
 [tools]
 gh = "latest"

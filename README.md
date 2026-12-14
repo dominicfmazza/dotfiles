@@ -21,12 +21,13 @@ The `install` command runs these steps in order:
 3. `hooks`: installs the secret scan as a `pre-commit` hook.
 4. `prune`: repairs a host that has an older install of this repo.
 5. `link`: links every package into `$HOME`, the way GNU stow did.
-6. `seed`: copies the host files, such as `~/.env.json`, one time.
+6. `seed`: copies the host files, such as `~/.env.local.yaml`, one time.
 7. `ssh`: adds the shared SSH settings to `~/.ssh/config`, one time.
 8. `tools`: installs the tools of the profile from `mise.lock`.
-9. `neovim`: syncs the Neovim plugins from the lock file.
-10. `wm`: installs AeroSpace on macOS.
-11. `shell`: warms the zsh plugin cache and makes zsh the shell.
+9. `secrets`: makes the age key and clones the shared secrets.
+10. `neovim`: syncs the Neovim plugins from the lock file.
+11. `wm`: installs AeroSpace on macOS.
+12. `shell`: warms the zsh plugin cache and makes zsh the shell.
 
 Run it again at any time. Every step is idempotent.
 
@@ -138,7 +139,7 @@ These files hold anything specific to one machine. None is in git.
 | File | Holds |
 | --- | --- |
 | `~/.config/environments/hosts.sh` | Paths and identities. zsh sources it at login. |
-| `~/.env.json` | Tokens. mise loads it into the environment. |
+| `~/.env.local.yaml` | Values for this host only. mise loads it after the shared secrets. |
 | `~/.pi/agent/settings.json` | pi settings. pi rewrites it, so it is a copy. |
 | `~/.pi/agent/models.json` | Custom LLM providers and their endpoints. |
 | `~/.pi/agent/auth.json` | pi credentials. Run `pi` and use `/login`. |
@@ -271,10 +272,37 @@ stop it. Run `vault-sync status` to see conflicts.
 Set the vault folder to "Always keep on this device" in OneDrive. Mutagen
 cannot read an online-only placeholder file.
 
-Add `GITHUB_TOKEN` to `~/.env.json` on a shared network. The GitHub API
+Add `GITHUB_TOKEN` to the shared secrets on a shared network. The GitHub API
 allows 60 calls per hour per address, and mise reads release lists from it.
 
 ## Secrets
+
+### The shared secrets
+
+The tokens are in a private repo, cloned to `~/.secrets`. sops encrypts the
+values in `env.sops.yaml` with age. Each host decrypts the file with its own
+key at `~/.config/sops/age/keys.txt`. mise loads the values into the
+environment.
+
+This public repo does not name the private repo. Put its clone URL in
+`~/.config/dotfiles/secrets-repo`, or set `DOTFILES_SECRETS_REPO`. Then run
+`mise run step:secrets`. The step makes the key and prints its public key.
+The `README.md` in the private repo tells how to add a host.
+
+To add or change a secret, run this command:
+
+```sh
+mise run secrets:edit
+```
+
+sops opens the file as plain YAML in `$EDITOR`. Each line is
+`NAME: "value"`. A `#` line is a comment. When you save and quit, sops
+encrypts the file again. The task then commits and pushes the change.
+
+A value for one host goes in `~/.env.local.yaml`. mise loads that file after
+the shared file, so a local value overrides a shared value.
+
+### The leak scan
 
 This repo is public. `install/scan-secrets.sh` blocks a commit that adds a
 token, an internal hostname, or a pi runtime file. The bootstrap installs it

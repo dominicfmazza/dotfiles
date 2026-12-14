@@ -12,14 +12,14 @@ fi
 # mise reads release lists from the GitHub API. An unauthenticated caller
 # gets 60 calls per hour, shared with each host behind the same address.
 if [ -z "${GITHUB_TOKEN:-}" ] && [ -z "${GITHUB_API_TOKEN:-}" ]; then
-  tok=$(sed -n 's/.*"GITHUB_TOKEN"[[:space:]]*:[[:space:]]*"\([^"]\{1,\}\)".*/\1/p' \
-    "$HOME/.env.json" 2>/dev/null | head -1)
+  tok=$(sed -n 's/^GITHUB_TOKEN:[[:space:]]*"\{0,1\}\([^"]\{1,\}\)"\{0,1\}[[:space:]]*$/\1/p' \
+    "$HOME/.env.local.yaml" 2>/dev/null | head -1)
   if [ -n "$tok" ]; then
     export GITHUB_TOKEN="$tok"
-    ok "a GitHub token from ~/.env.json raises the API limit"
+    ok "a GitHub token from ~/.env.local.yaml raises the API limit"
   else
     warn "no GITHUB_TOKEN. The GitHub API allows 60 calls per hour per address."
-    say "  ${C_DIM}Add GITHUB_TOKEN to ~/.env.json when a download hits the limit.$C_OFF"
+    say "  ${C_DIM}Add GITHUB_TOKEN to ~/.env.local.yaml when a download hits the limit.$C_OFF"
   fi
 fi
 

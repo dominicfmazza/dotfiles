@@ -1,6 +1,6 @@
 # Host-specific paths and identities. bootstrap.sh copies this file to
 # ~/.config/environments/hosts.sh and never overwrites it.
-# Edit the values. Keep secrets in ~/.env.json instead.
+# Edit the values. Keep secrets in ~/.secrets/env.sops.yaml instead.
 
 # Root of the Obsidian vault. nvim and the notes scripts read this.
 export OBSIDIAN_VAULT_ROOT="$HOME/vaults"
