@@ -97,7 +97,9 @@ local function kitty_clipboard()
   }
 end
 
-if is_wsl then
+-- Neovide sets a provider that uses the clipboard of the Neovide machine.
+if vim.g.neovide then
+elseif is_wsl then
   vim.g.clipboard = {
     name = "WslClipboard",
     copy = {

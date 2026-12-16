@@ -154,6 +154,45 @@ A session on an SSH host works like a local session. A link opens in the
 local browser. A copy goes to the local clipboard. A `localhost` link from a
 dev server on the host opens in the local browser too.
 
+### Neovide and remote-ssh
+
+Neovide on the local machine shows a Neovim that runs on the host. Shells
+and pi run in terminal buffers of that Neovim. The session stays on the
+host when the link drops. See `:help remote-ssh`.
+
+1. Add an alias for the host to `~/.ssh/config`. The key must load with
+   no prompt. `:connect` runs `ssh` with `BatchMode=yes`.
+2. Start Neovide.
+3. Run `:RemoteConnect <alias>`.
+
+`:RemoteConnect` starts `oob up` and `vault-sync up` in the background for
+a host in `OOB_HOSTS` or `VAULT_SYNC_HOSTS`. Then it connects:
+
+| State | Action |
+| --- | --- |
+| A local tunnel to the host has no UI | attach to that tunnel |
+| The host has one old session | move to that session |
+| The host has more old sessions | a menu asks |
+| Else | keep the new session |
+
+An old session is a host Neovim with user activity and no UI. A host
+Neovim with no input stops when its link drops.
+
+The local Neovim owns the SSH tunnel. A closed Neovide window keeps the
+tunnel for 8 hours, so the next `:RemoteConnect` attaches at once. A lost
+link stops the tunnel, so the next `:RemoteConnect` makes a new tunnel.
+
+`:qall` stops the host session and its terminals. Close the window, or
+run `:detach`, to keep the session.
+
+The host Neovim uses the appname `nvim-remote`. Each connect copies the
+local config to `~/.config/nvim-remote/`. `vim.pack` installs the
+plugins on the host the first time. The host Neovim reads `PATH` and the
+`hosts.sh` variables from a login zsh.
+
+Neovide supplies the clipboard. A copy on the host goes to the local
+clipboard, and a paste reads it.
+
 ### Sessions with shpool
 
 shpool keeps the shell sessions on the host. kitty on the local machine does

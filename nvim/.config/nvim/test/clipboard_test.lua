@@ -55,6 +55,8 @@ local function load(o)
     paste = function() return r.paste end,
   }
   vim.g.clipboard = nil
+  vim.g.neovide = o.neovide
+  if o.neovide then vim.g.clipboard = { name = "neovide" } end
   dofile(root .. "/lua/clipboard.lua")
   return vim.g.clipboard, sent, r
 end
@@ -67,6 +69,7 @@ check("kitty without a local tool", "kitty-osc52", name(load { env = { TERM = "x
 check("kitty with pbcopy, local", "default", name(load { env = { TERM = "xterm-kitty" }, tools = { pbcopy = true } }))
 check("other terminal over ssh", "oob", name(load { env = { TERM = "xterm-256color", SSH_TTY = "/dev/pts/1" } }))
 check("tmux over ssh is oob", "oob", name(load { env = { TERM = "tmux-256color", TMUX = "x", SSH_TTY = "/dev/pts/1" }, tools = { tmux = true } }))
+check("neovide keeps its provider", "neovide", name(load { neovide = true, env = { SSH_CONNECTION = "a b c d" } }))
 
 -- Copy writes OSC 52 and caches the regtype.
 local cb, sent, r = load { env = { TERM = "xterm-kitty", SSH_TTY = "/dev/pts/1" }, remote = { active = true } }

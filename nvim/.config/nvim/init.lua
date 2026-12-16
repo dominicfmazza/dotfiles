@@ -1,6 +1,10 @@
 vim.g.mapleader = " "
 vim.g.have_nerd_font = true
 
+local remote_session = require "remote_session"
+if remote_session.is_host() then remote_session.import_login_env() end
+remote_session.setup()
+
 local opt = vim.opt
 opt.title = true
 opt.titlestring = vim.fs.basename(vim.fn.getcwd())
@@ -56,6 +60,9 @@ opt.laststatus = 3
 if vim.g.neovide then
   vim.o.guifont = "Hack Nerd Font:h12"
   vim.g.neovide_text_contrast = 0.7
+  vim.g.neovide_input_macos_option_key_is_meta = "both"
+  vim.g.neovide_input_ime = not require("remote_session").is_host() -- neovide#3551
+  vim.g.neovide_detach_on_quit = "always_detach" -- :RemoteConnect resumes
 end
 
 local gh = function(repository) return "https://github.com/" .. repository end
