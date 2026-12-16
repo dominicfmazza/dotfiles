@@ -13,6 +13,10 @@ experimental = true
 # release API call. Keep the pins when changing this.
 lockfile = true
 
+# mise.lock holds the tools of every profile, and a host links only some
+# profiles. With auto-prune, an install would drop the other profiles.
+lockfile_auto_prune = false
+
 # "auto" lets mise pick a package manager, and it may pick one that takes an
 # exclusive flock on its store. A network home without a lock daemon rejects
 # that lock, and every npm install fails with
