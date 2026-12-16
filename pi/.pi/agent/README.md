@@ -13,6 +13,7 @@ this tree into `~/.pi/agent/`.
 | `extensions/subagent/` | Dispatch isolated pi subagents in single, parallel, or chain mode. |
 | `extensions/single-line-footer.ts` | A one-line footer. `/footer` toggles it. |
 | `extensions/comment-hygiene.ts` | Blocks a comment that narrates an edit. `PI_COMMENT_HYGIENE` sets the mode. |
+| `extensions/only-providers.ts` | Hides each model provider not in `PI_ONLY_PROVIDERS`. Unset keeps all. |
 | `extensions/no-offload-code.ts` | Blocks the `edit` and `write` tools. `/self-code [on\|off]` toggles it. |
 | `extensions/shpool-keyboard.ts` | Sets the kitty keyboard flags again after a shpool reattach. |
 | `extensions/work-log/` | Writes a daily Work Log of pi sessions into the vault at `$OBSIDIAN_VAULT_ROOT`. With no vault, it does nothing. `/work-log` runs it. |
