@@ -15,6 +15,7 @@ this tree into `~/.pi/agent/`.
 | `extensions/comment-hygiene.ts` | Blocks a comment that narrates an edit. `PI_COMMENT_HYGIENE` sets the mode. |
 | `extensions/no-offload-code.ts` | Blocks the `edit` and `write` tools. `/self-code [on\|off]` toggles it. |
 | `extensions/shpool-keyboard.ts` | Sets the kitty keyboard flags again after a shpool reattach. |
+| `extensions/work-log/` | Writes a daily Work Log of pi sessions into the vault at `$OBSIDIAN_VAULT_ROOT`. With no vault, it does nothing. `/work-log` runs it. |
 | `agents/` | Three review agents: implementer, spec reviewer, quality reviewer. |
 | `prompts/` | Four prompt templates: `/commit`, `/mr`, `/implement`, `/implement-and-review`. |
 

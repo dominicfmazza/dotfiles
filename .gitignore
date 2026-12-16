@@ -28,3 +28,6 @@ pi/.pi/agent/plans/
 pi/.pi/agent/.worktrees/
 pi/.pi/agent/node_modules/
 __pycache__/
+
+# pi session state, such as the task list.
+/.pi/
