@@ -14,6 +14,7 @@ this tree into `~/.pi/agent/`.
 | `extensions/single-line-footer.ts` | A one-line footer. `/footer` toggles it. |
 | `extensions/comment-hygiene.ts` | Blocks a comment that narrates an edit. `PI_COMMENT_HYGIENE` sets the mode. |
 | `extensions/only-providers.ts` | Hides each model provider not in `PI_ONLY_PROVIDERS`. Unset keeps all. |
+| `extensions/ephemeral-refs.ts` | Blocks plan labels such as "Phase 2" in titles and answers. See [Plan labels](#plan-labels). |
 | `extensions/no-offload-code.ts` | Blocks the `edit` and `write` tools. `/self-code [on\|off]` toggles it. |
 | `extensions/shpool-keyboard.ts` | Sets the kitty keyboard flags again after a shpool reattach. |
 | `extensions/work-log/` | Writes a daily Work Log of pi sessions into the vault at `$OBSIDIAN_VAULT_ROOT`. With no vault, it does nothing. `/work-log` runs it. |
@@ -49,6 +50,24 @@ and never overwrites an existing file.
 
 `install/scan-secrets.sh` fails a commit that adds any of them. The bootstrap
 installs that script as a `pre-commit` hook.
+
+## Plan labels
+
+`AGENTS.md` bans plan labels such as "Phase 2", "Step 3", or "M1".
+`extensions/ephemeral-refs.ts` enforces the rule in three places:
+
+| Place | Check |
+|---|---|
+| Task, commit, and MR titles | A title that starts with a label fails the tool call. |
+| Task, commit, and MR bodies | A label from an earlier answer adds a note to the tool result. |
+| Answers | A label from an earlier answer starts one rewrite of the answer. |
+
+The check skips code, URLs, quotes, and block quotes.
+
+| Variable | Use |
+|---|---|
+| `PI_EPHEMERAL_REFS` | `block` (the default), `warn`, or `off`. |
+| `PI_EPHEMERAL_REFS_ALLOW` | A comma-separated list of labels to allow, for example `M1,Option B`. |
 
 ## Secrets
 

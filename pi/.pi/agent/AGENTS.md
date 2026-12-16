@@ -101,3 +101,33 @@ Do not add:
 Link the ticket ID in the body when one exists.
 
 Assign every MR to me. Ask me who reviews it. Do not choose a reviewer.
+
+## Plan references
+
+A plan label names a step in a work plan, not a fact about the work.
+Examples: "Milestone 1", "Phase 2", "Step 3", "M1", "Task 4",
+"as planned", "per the plan", "the next phase".
+
+Do not use plan labels in:
+
+- Code, comments, and docs.
+- Commits and MRs.
+- Answers, status updates, and summaries in a pi session.
+- Task subjects and descriptions in the task list.
+
+Name the work by what it does. A reader must understand each sentence
+without the plan.
+
+Bad, then good:
+
+- "Milestone 1: support read only." -> "The API supports read only."
+- "TODO(phase 2): add retries." -> "TODO(PROJ-123): add retries."
+- "Step 3 is done." -> "The rows are in the new table."
+- "Next, I start Phase 2." -> "Next, I add retries to the upload client."
+- "Task 4 failed." -> "The `udd` build failed: missing `libfoo`."
+
+When you propose a plan, number the items if you must. Each item must
+still name its work. When you refer to an item later, use its name,
+not its number.
+
+A ticket ID is the only valid link to future work.
