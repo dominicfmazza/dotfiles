@@ -73,7 +73,7 @@ if (( $+commands[oh-my-posh] )); then
   eval "$(oh-my-posh init zsh --config ~/.omp.yaml)"
 else
   print -u2 "zsh: oh-my-posh is missing, so the prompt is a fallback."
-  print -u2 "     Fix it with: mise install -y ubi:JanDeDobbeleer/oh-my-posh"
+  print -u2 "     Fix it with: mise install -y github:JanDeDobbeleer/oh-my-posh"
   # A readable prompt in the meantime: user, host, directory, and git branch.
   autoload -Uz vcs_info
   zstyle ':vcs_info:git:*' formats ' %b'

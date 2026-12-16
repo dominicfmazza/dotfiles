@@ -26,19 +26,11 @@ worktrunk = "0.81.0"
 age = "1.4.0"
 sops = "3.13.3"
 
-# The ubi backend is deprecated for removal in mise 2027.1, and github: is
-# the replacement. Two blockers keep some entries on ubi:
-#   - github: ignores the `exe` hint, so skim would install as `skim` and
-#     tealdeer as `tealdeer`. The real commands are `sk` and `tldr`.
-#   - github: verifies GitHub artifact attestations, and the Sigstore
-#     timestamp check fails behind a TLS-intercepting proxy. oh-my-posh
-#     publishes attestations, so it cannot use github: here.
-# Revisit when github: supports a rename and the proxy trusts Sigstore.
-"ubi:JanDeDobbeleer/oh-my-posh" = "29.32.0"
-# The skim archive holds a binary named sk, not skim, so ubi needs the hint.
-"ubi:skim-rs/skim" = { version = "5.6.6", exe = "sk" }
-# The tealdeer release asset is tealdeer-*, but the command is tldr.
-"ubi:tealdeer-rs/tealdeer" = { version = "1.9.0", exe = "tldr" }
+# Each release asset of oh-my-posh and tealdeer is a bare binary named for
+# the platform, so rename_exe sets the command name.
+"github:JanDeDobbeleer/oh-my-posh" = { version = "29.32.0", rename_exe = "oh-my-posh" }
+"github:skim-rs/skim" = "5.6.6"
+"github:tealdeer-rs/tealdeer" = { version = "1.9.0", rename_exe = "tldr" }
 
 # init.lua uses vim.pack and vim._core.ui2, so it needs the 0.13 nightly.
 # mise installs a prebuilt nightly. bob is not used: its release binary

@@ -56,7 +56,7 @@ if [ -z "$missing" ]; then
 fi
 fail "the shell needs these tools, and they are missing:$missing"
 case "$missing" in
-*oh-my-posh*) say "  ${C_DIM}Retry with: mise install -y ubi:JanDeDobbeleer/oh-my-posh$C_OFF" ;;
+*oh-my-posh*) say "  ${C_DIM}Retry with: mise install -y github:JanDeDobbeleer/oh-my-posh$C_OFF" ;;
 esac
 say "  ${C_DIM}A proxy that intercepts TLS is the usual cause. See the README.$C_OFF"
 exit 1

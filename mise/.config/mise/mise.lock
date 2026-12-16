@@ -185,15 +185,19 @@ version = "2.36.1"
 backend = "aqua:aws/aws-cli"
 
 [tools.aws."platforms.linux-arm64"]
+checksum = "sha256:157009de877c500adbf34022ca8b8708e6dca2cdd3cb32d683f450997fb16c66"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.36.1.zip"
 
 [tools.aws."platforms.linux-x64"]
+checksum = "sha256:6b36b85980ab783db7ba0ff24ebb85924682fa6da1db7ca3c2fa6f27083c0f52"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.36.1.zip"
 
 [tools.aws."platforms.macos-arm64"]
+checksum = "sha256:90d071c67afa17a9b1b57703aa6b8f4d5cb0d6a7040401f70fb25813dc1582e4"
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.36.1.pkg"
 
 [tools.aws."platforms.macos-x64"]
+checksum = "sha256:90d071c67afa17a9b1b57703aa6b8f4d5cb0d6a7040401f70fb25813dc1582e4"
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.36.1.pkg"
 
 [[tools.bat]]
@@ -236,23 +240,31 @@ version = "3.31.6"
 backend = "aqua:Kitware/CMake"
 
 [tools.cmake."platforms.linux-arm64"]
+checksum = "sha256:b4cc788d63112b2749b40627e719eb5d3b8ed8f00c36d77189f4019cfe64bc9e"
 url = "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-aarch64.tar.gz"
 url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/232134859"
 
 [tools.cmake."platforms.linux-x64"]
+checksum = "sha256:5a1133ff103c71eb5120e2cc3de922733e7d8a26a98ae716397e8676adb367bf"
 url = "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-x86_64.tar.gz"
 url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/232134864"
 
 [tools.cmake."platforms.macos-arm64"]
+checksum = "sha256:330b9514f5112e5ed4fb08b8b05803b776fd9b539a6ae12927d14dcc0ee2ba8d"
 url = "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-macos-universal.tar.gz"
 url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/232134909"
 
 [tools.cmake."platforms.macos-x64"]
+checksum = "sha256:330b9514f5112e5ed4fb08b8b05803b776fd9b539a6ae12927d14dcc0ee2ba8d"
 url = "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-macos-universal.tar.gz"
 url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/232134909"
 
 [[tools.conan]]
 version = "2.33.0"
+backend = "pypi:conan"
+
+[[tools.conan]]
+version = "2.30.0"
 backend = "pypi:conan"
 
 [[tools.dua]]
@@ -300,6 +312,7 @@ url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228
 [[tools.fd]]
 version = "10.4.2"
 backend = "aqua:sharkdp/fd"
+unsupported_platforms = ["macos-x64"]
 
 [tools.fd."platforms.linux-arm64"]
 checksum = "sha256:6c51f7c5446b3338b1e401ff15dc194c590bb2fa64fd43ff3278300f073adec5"
@@ -368,22 +381,45 @@ url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_macOS_am
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195693"
 provenance = "github-attestations"
 
+[[tools."github:JanDeDobbeleer/oh-my-posh"]]
+version = "29.32.0"
+backend = "github:JanDeDobbeleer/oh-my-posh"
+
+[tools."github:JanDeDobbeleer/oh-my-posh"."platforms.linux-arm64"]
+checksum = "sha256:8569d8a69fb293ed194e702d223abd4c7d9a1e75b6be6195233cae12e338620e"
+url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v29.32.0/posh-linux-arm64"
+url_api = "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/assets/480330711"
+provenance = "github-attestations"
+
+[tools."github:JanDeDobbeleer/oh-my-posh"."platforms.linux-x64"]
+checksum = "sha256:67a352c96343c7a0c77ddad075d7a796b1d43872b577630e5b7a3b0938bc11d8"
+url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v29.32.0/posh-linux-amd64"
+url_api = "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/assets/480330720"
+provenance = "github-attestations"
+
+[tools."github:JanDeDobbeleer/oh-my-posh"."platforms.macos-arm64"]
+checksum = "sha256:e0ee6ec38ba28164fca9a474c1727ff5ac37ee3e0b1d7bb5f6f882f554f2b30c"
+url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v29.32.0/posh-darwin-arm64"
+url_api = "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/assets/480330714"
+provenance = "github-attestations"
+
+[tools."github:JanDeDobbeleer/oh-my-posh"."platforms.macos-x64"]
+checksum = "sha256:ae3d72111bd353390b2dd438504b04edb4059ef56089c98e017d6193cb14bab3"
+url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v29.32.0/posh-darwin-amd64"
+url_api = "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/assets/480330727"
+provenance = "github-attestations"
+
 [[tools."github:kovidgoyal/kitty"]]
 version = "0.49.2"
 backend = "github:kovidgoyal/kitty"
 
 [tools."github:kovidgoyal/kitty".options]
-asset_pattern = "kitty-{{ version }}.dmg"
+asset_pattern = "kitty-{{ version }}-arm64.txz"
 
-[tools."github:kovidgoyal/kitty"."platforms.macos-arm64"]
-checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
-
-[tools."github:kovidgoyal/kitty"."platforms.macos-x64"]
-checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
+[tools."github:kovidgoyal/kitty"."platforms.linux-arm64"]
+checksum = "sha256:0c81a995614426cccf0fecaf7d104d47cd63bbccf173d14976e9f92e3d60fce6"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2-arm64.txz"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305555"
 
 [[tools."github:kovidgoyal/kitty"]]
 version = "0.49.2"
@@ -402,21 +438,17 @@ version = "0.49.2"
 backend = "github:kovidgoyal/kitty"
 
 [tools."github:kovidgoyal/kitty".options]
-asset_pattern = "kitty-{{ version }}-arm64.txz"
+asset_pattern = "kitty-{{ version }}.dmg"
 
-[tools."github:kovidgoyal/kitty"."platforms.linux-arm64"]
-checksum = "sha256:0c81a995614426cccf0fecaf7d104d47cd63bbccf173d14976e9f92e3d60fce6"
-url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2-arm64.txz"
-url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305555"
+[tools."github:kovidgoyal/kitty"."platforms.macos-arm64"]
+checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
 
-[[tools."github:shell-pool/shpool"]]
-version = "0.11.5"
-backend = "github:shell-pool/shpool"
-
-[tools."github:shell-pool/shpool"."platforms.macos-arm64"]
-checksum = "sha256:ca8fe3541f6c4d0ebde6941d88d27e0986286728e4a58cc0e23a627d25401dea"
-url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570620160"
+[tools."github:kovidgoyal/kitty"."platforms.macos-x64"]
+checksum = "sha256:e524b894145d89cb76b584e3a9691196ae56bfa31d51384a44aa774252b7cef7"
+url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.2/kitty-0.49.2.dmg"
+url_api = "https://api.github.com/repos/kovidgoyal/kitty/releases/assets/602305400"
 
 [[tools."github:shell-pool/shpool"]]
 version = "0.11.5"
@@ -441,6 +473,62 @@ asset_pattern = "shpool-x86_64-unknown-linux-gnu.tar.gz"
 checksum = "sha256:490b3a3b71bd32c2860ac23348fd45a7eb78524205a6b7a7435fc9b24c6e52ed"
 url = "https://github.com/shell-pool/shpool/releases/download/v0.11.5/shpool-x86_64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/shell-pool/shpool/releases/assets/570610796"
+
+[[tools."github:skim-rs/skim"]]
+version = "5.6.6"
+backend = "github:skim-rs/skim"
+
+[tools."github:skim-rs/skim"."platforms.linux-arm64"]
+checksum = "sha256:5fa7981b741c4afe863456ffbcf626b88a3c4370be566bc5ad0c2a90092d4e61"
+checksum_source = "mise-versions"
+url = "https://github.com/skim-rs/skim/releases/download/v5.6.6/skim-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/skim-rs/skim/releases/assets/525199002"
+
+[tools."github:skim-rs/skim"."platforms.linux-x64"]
+checksum = "sha256:46b7903b763dfbe14b8cc68ac0ddcd1bbd6e5b14d30a7ff02f2fbf7f829d999d"
+checksum_source = "mise-versions"
+url = "https://github.com/skim-rs/skim/releases/download/v5.6.6/skim-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/skim-rs/skim/releases/assets/525199064"
+
+[tools."github:skim-rs/skim"."platforms.macos-arm64"]
+checksum = "sha256:3124a02d4c14fbfdfcbbac6b27258fc4c719fde1309e760961ef36245712e761"
+checksum_source = "mise-versions"
+url = "https://github.com/skim-rs/skim/releases/download/v5.6.6/skim-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/skim-rs/skim/releases/assets/525198997"
+
+[tools."github:skim-rs/skim"."platforms.macos-x64"]
+checksum = "sha256:393434f0e116848c6b4dc1358e3c815c4a1551821985e689874a47e3562f7952"
+checksum_source = "mise-versions"
+url = "https://github.com/skim-rs/skim/releases/download/v5.6.6/skim-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/skim-rs/skim/releases/assets/525199040"
+
+[[tools."github:tealdeer-rs/tealdeer"]]
+version = "1.9.0"
+backend = "github:tealdeer-rs/tealdeer"
+
+[tools."github:tealdeer-rs/tealdeer"."platforms.linux-arm64"]
+checksum = "sha256:a748f181c00933980cb850f4a24199c45900fc523787f6c524232a6bfc66b895"
+checksum_source = "mise-versions"
+url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-linux-aarch64-musl"
+url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/527792762"
+
+[tools."github:tealdeer-rs/tealdeer"."platforms.linux-x64"]
+checksum = "sha256:dc7263b550e90c0689ea2cb434e3144469805d5dddecbb1f7fc534e1185b7408"
+checksum_source = "mise-versions"
+url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-linux-x86_64-musl"
+url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/527792725"
+
+[tools."github:tealdeer-rs/tealdeer"."platforms.macos-arm64"]
+checksum = "sha256:e6c6d9bf6d0267a38d5709c2b8334467fedd456927429ab426ff823201c13a40"
+checksum_source = "mise-versions"
+url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-macos-aarch64"
+url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/527792693"
+
+[tools."github:tealdeer-rs/tealdeer"."platforms.macos-x64"]
+checksum = "sha256:58337de7ad3446235f1493e02456002a9aa4e915cf70347d12334aa5fe08bfe5"
+checksum_source = "mise-versions"
+url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-macos-x86_64"
+url_api = "https://api.github.com/repos/tealdeer-rs/tealdeer/releases/assets/527792716"
 
 [[tools.glab]]
 version = "1.128.0"
@@ -491,6 +579,7 @@ version = "3.2.1"
 backend = "http:hack-nerd-font"
 
 [tools."http:hack-nerd-font"."platforms.linux-arm64"]
+checksum = "sha256:70b2c3e2375f99e9d81b1f01c7ad90efc9d72177ea975fc62f2310fea21e2f18"
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.linux-x64"]
@@ -502,6 +591,7 @@ checksum = "blake3:ebbb9634a6728ea899907e0e48dacbc37925dcf844e89033c0e2053254f55
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [tools."http:hack-nerd-font"."platforms.macos-x64"]
+checksum = "sha256:70b2c3e2375f99e9d81b1f01c7ad90efc9d72177ea975fc62f2310fea21e2f18"
 url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.zip"
 
 [[tools.jq]]
@@ -585,15 +675,19 @@ version = "nightly"
 backend = "vfox:mise-plugins/vfox-neovim"
 
 [tools.neovim."platforms.linux-arm64"]
+checksum = "sha256:2765567028fe9096b68ffe2b1d75398fd06a4a184d75dfc6499e266b1abf3bcf"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-arm64.tar.gz"
 
 [tools.neovim."platforms.linux-x64"]
+checksum = "sha256:88f04a99461066a76f9aea2c2dd65b2147bd5982a3b667670deb18729a8bcf4a"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz"
 
 [tools.neovim."platforms.macos-arm64"]
+checksum = "sha256:ba27dc59f5ed07185c32e47b32ae3d9214877d1ebe82060b011c4e949bb38236"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz"
 
 [tools.neovim."platforms.macos-x64"]
+checksum = "sha256:ae296a40cb900b6f96a6115d0fc3f417abd6fd8dcc2817d863d54c792e7403af"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-x86_64.tar.gz"
 
 [[tools.node]]
@@ -707,6 +801,7 @@ backend = "pipx:pylatexenc"
 [[tools.pnpm]]
 version = "11.13.1"
 backend = "aqua:pnpm/pnpm"
+unsupported_platforms = ["macos-x64"]
 
 [tools.pnpm."platforms.linux-arm64"]
 checksum = "sha256:b52db99d215ed7dc9563aed815953c62a6c1ffd7cd75803d3a07ad7e4f246aed"
@@ -941,24 +1036,6 @@ checksum = "sha256:0d264097b528e813b15172647d2b7ee49d8a9e2c0159eac909b3950d182b2
 url = "https://github.com/astral-sh/ty/releases/download/0.0.60/ty-x86_64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/479042062"
 provenance = "github-attestations"
-
-[[tools."ubi:JanDeDobbeleer/oh-my-posh"]]
-version = "29.32.0"
-backend = "ubi:JanDeDobbeleer/oh-my-posh"
-
-[[tools."ubi:skim-rs/skim"]]
-version = "5.6.6"
-backend = "ubi:skim-rs/skim"
-
-[tools."ubi:skim-rs/skim".options]
-exe = "sk"
-
-[[tools."ubi:tealdeer-rs/tealdeer"]]
-version = "1.9.0"
-backend = "ubi:tealdeer-rs/tealdeer"
-
-[tools."ubi:tealdeer-rs/tealdeer".options]
-exe = "tldr"
 
 [[tools.usage]]
 version = "3.5.5"

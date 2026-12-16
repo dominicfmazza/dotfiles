@@ -480,7 +480,7 @@ oh-my-posh draws the prompt. When it is missing, the shell says so and falls
 back to a plain prompt with the directory and git branch. Fix it with:
 
 ```sh
-mise install -y ubi:JanDeDobbeleer/oh-my-posh
+mise install -y github:JanDeDobbeleer/oh-my-posh
 ```
 
 `./bootstrap.sh install` checks each shell tool and fails when one is
